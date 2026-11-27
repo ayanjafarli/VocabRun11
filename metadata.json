@@ -1,0 +1,8 @@
+{
+  "name": "WordRun DİM — 11-ci Sinif İngilis Dili Platforması",
+  "description": "Dövlət İmtahan Mərkəzi (DİM) 11-ci sinif buraxılış və qəbul imtahanları standartlarına uyğunlaşdırılmış interaktiv İngilis dili hazırlıq, lüğət oyunu, oxu və AI inşa qiymətləndirmə platforması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

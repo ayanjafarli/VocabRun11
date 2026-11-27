@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+
+<html class="light" lang="az"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Work+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-primary-fixed": "#001a43",
+          "surface-container-lowest": "#ffffff",
+          "on-error-container": "#93000a",
+          "reading-tint": "#F4F4F6",
+          "primary": "#0056bf",
+          "inverse-primary": "#afc6ff",
+          "surface-tint": "#0059c6",
+          "secondary-fixed": "#ffdad4",
+          "rule-border": "#E2E2E6",
+          "on-tertiary-fixed-variant": "#604100",
+          "error-container": "#ffdad6",
+          "outline-variant": "#c2c6d7",
+          "canvas-white": "#FFFFFF",
+          "badge-streak": "#FFB800",
+          "on-tertiary-fixed": "#281900",
+          "on-tertiary": "#ffffff",
+          "secondary": "#bb0402",
+          "surface-bright": "#fcf9f8",
+          "surface-container-low": "#f6f3f2",
+          "surface": "#fcf9f8",
+          "surface-cream": "#F9F9FB",
+          "error": "#ba1a1a",
+          "inverse-surface": "#303030",
+          "secondary-fixed-dim": "#ffb4a8",
+          "tertiary-fixed-dim": "#ffba3a",
+          "outline": "#727786",
+          "on-error": "#ffffff",
+          "tertiary-container": "#9a6a00",
+          "editorial-charcoal": "#121212",
+          "surface-container": "#f0eded",
+          "on-secondary": "#ffffff",
+          "primary-fixed": "#d9e2ff",
+          "tertiary-fixed": "#ffdead",
+          "inverse-on-surface": "#f3f0ef",
+          "secondary-container": "#e02a1b",
+          "on-primary": "#ffffff",
+          "on-primary-container": "#fbf9ff",
+          "on-surface-variant": "#424754",
+          "surface-dim": "#dcd9d9",
+          "on-secondary-fixed": "#410000",
+          "surface-variant": "#e5e2e1",
+          "surface-container-highest": "#e5e2e1",
+          "on-secondary-fixed-variant": "#930000",
+          "on-primary-fixed-variant": "#004398",
+          "on-background": "#1b1c1c",
+          "on-surface": "#1b1c1c",
+          "on-tertiary-container": "#fff9f6",
+          "on-secondary-container": "#fffbff",
+          "primary-container": "#006def",
+          "surface-container-high": "#eae7e7",
+          "background": "#fcf9f8",
+          "tertiary": "#7a5300",
+          "primary-fixed-dim": "#afc6ff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "gutter-mobile": "1rem",
+          "margin-mobile": "1rem",
+          "space-md": "1rem",
+          "space-xxl": "4rem",
+          "space-xs": "0.25rem",
+          "space-lg": "1.5rem",
+          "space-sm": "0.5rem",
+          "space-xl": "2.5rem",
+          "gutter": "1.5rem",
+          "margin": "2.5rem"
+        },
+        "fontFamily": {
+          "headline-md": [
+            "\"Source Serif 4\""
+          ],
+          "headline-lg-mobile": [
+            "\"Source Serif 4\""
+          ],
+          "label-caps": [
+            "Work Sans"
+          ],
+          "reading-lead": [
+            "\"Source Serif 4\""
+          ],
+          "headline-lg": [
+            "\"Source Serif 4\""
+          ],
+          "headline-sm": [
+            "\"Source Serif 4\""
+          ],
+          "body-lg": [
+            "Work Sans"
+          ],
+          "display-hero": [
+            "\"Source Serif 4\""
+          ],
+          "body-md": [
+            "Work Sans"
+          ],
+          "display-hero-mobile": [
+            "\"Source Serif 4\""
+          ],
+          "label-lg": [
+            "Work Sans"
+          ],
+          "label-md": [
+            "Work Sans"
+          ],
+          "body-sm": [
+            "Work Sans"
+          ]
+        },
+        "fontSize": {
+          "headline-md": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-lg-mobile": [
+            "26px",
+            {
+              "lineHeight": "34px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-caps": [
+            "11px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.08em",
+              "fontWeight": "700"
+            }
+          ],
+          "reading-lead": [
+            "22px",
+            {
+              "lineHeight": "34px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-sm": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-lg": [
+            "18px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "400"
+            }
+          ],
+          "display-hero": [
+            "48px",
+            {
+              "lineHeight": "56px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "body-md": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "display-hero-mobile": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-lg": [
+            "15px",
+            {
+              "lineHeight": "20px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-md": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "letterSpacing": "0.03em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ]
+        }
+      },
+    },
+  };</script></head><body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-50"><div class="bg-editorial-charcoal text-canvas-white border-t-[3px] border-secondary"><div class="max-w-7xl mx-auto px-margin h-16 flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><img alt="WordRun Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrAobcuzETlAl0pGKgyH_l86rq5hfNsQ_nsLPYn76aTrHDUaKxUT1-RqKTWuOdMzQOsFaj4JYa0q_VzN0OvIAHztrKPJ7-yJT20fZbM0hW7w9ZwBxB_3gTz4mGBwkqaluK_v-rUFzP119TtTNbt_h_fUVio9h4SmzmDJVWzxDYVLCGYKklMRv1mt3jfvjHTUrgrnhmt29CF9iRcWeE-gMJZGmfXXrwQbYep9wUqGYw"/><div class="h-6 w-[1px] bg-outline"></div><span class="font-label-caps text-label-caps uppercase tracking-wider text-canvas-white bg-secondary px-space-sm py-space-xs">DİM 11-ci Sinif</span></div><div class="flex items-center gap-space-lg"><div class="hidden md:flex items-center gap-space-sm"><div class="flex items-center gap-space-xs bg-badge-streak text-editorial-charcoal px-space-sm py-space-xs font-label-md text-label-md"><span class="material-symbols-outlined text-[18px]">local_fire_department</span><span class="font-bold">14 GÜN</span></div><div class="flex items-center gap-space-xs bg-inverse-surface text-canvas-white px-space-sm py-space-xs font-label-md text-label-md"><span class="material-symbols-outlined text-[18px] text-badge-streak">star</span><span>2,450 XP</span></div></div><div class="inline-flex items-center border border-canvas-white p-[2px]"><button class="px-space-sm py-[2px] bg-canvas-white text-editorial-charcoal font-label-caps text-label-caps" type="button">AZ</button><button class="px-space-sm py-[2px] text-canvas-white hover:bg-inverse-surface font-label-caps text-label-caps transition-colors" type="button">RU</button></div><button aria-label="Bildirişlər" class="relative text-canvas-white p-space-xs hover:bg-inverse-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 bg-secondary rounded-full"></span></button><div class="flex items-center gap-space-sm pl-space-sm"><div class="hidden lg:flex flex-col text-right"><span class="font-label-md text-label-md text-canvas-white leading-tight">Ayan Cəfərli</span><span class="font-label-caps text-label-caps text-outline-variant leading-tight">11-ci Sinif Şagirdi</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></div><div class="bg-canvas-white border-b-2 border-editorial-charcoal shadow-sm"><div class="max-w-7xl mx-auto px-margin h-14 flex items-center"><nav class="flex items-center gap-space-xs overflow-x-auto py-space-xs" data-active-classes="bg-editorial-charcoal text-canvas-white font-bold"><a class="px-space-md py-space-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors" data-path="dashboard" href="#">Ana Səhifə / Dashboard</a><a class="px-space-md py-space-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors" data-path="units" href="#">Bölmələr (Units)</a><a class="px-space-md py-space-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors" data-path="vocabulary-flashcards" href="#">Lüğət (Vocabulary &amp; Flashcards)</a><a class="px-space-md py-space-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors" data-path="runner-game" href="#">WordRun Runner Oyunu (Game)</a><a class="px-space-md py-space-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors" data-path="reading-comprehension" href="#">Oxu (Reading Comprehension)</a><a aria-current="page" class="px-space-md py-space-sm whitespace-nowrap transition-colors bg-editorial-charcoal text-canvas-white font-bold" data-path="essay-ai-evaluation" href="#">İnşa &amp; AI Qiymətləndirmə (Essay &amp; AI)</a><a class="px-space-md py-space-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors" data-path="admin-teacher-panel" href="#">Admin / Müəllim Paneli</a></nav></div></div></header><main class="w-full pt-[120px] bg-background min-h-screen"><div class="flex flex-col w-full">
+<div class="max-w-7xl mx-auto w-full px-margin py-space-lg flex flex-col gap-space-lg">
+<!-- Editorial Broadsheet Header Ribbon -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md pb-space-md border-b-2 border-editorial-charcoal">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="bg-secondary text-canvas-white font-label-caps text-label-caps px-space-sm py-[2px] uppercase tracking-widest font-bold">DİM Blok &amp; Buraxılış Modulu</span>
+<span class="bg-editorial-charcoal text-canvas-white font-label-caps text-label-caps px-space-sm py-[2px] uppercase">Rəsmi İnşa Formatı: C11-2025</span>
+<span class="flex items-center gap-1 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-badge-streak">verified</span>
+            Dövlət İmtahan Mərkəzi Meyarları İlə 100% Sinxron
+          </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-editorial-charcoal tracking-tight">
+          İnşa Yazı Laboratoriyası &amp; Süni İntellekt Qiymətləndirməsi
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+          11-ci sinif buraxılış və qəbul imtahanlarında tətbiq edilən analitik inşa tələblərinə uyğun dərhal süni intellekt analizi, lüğət müxtəlifliyi və qrammatik audit.
+        </p>
+</div>
+<div class="flex items-center gap-space-sm self-start md:self-auto shrink-0">
+<button class="px-space-md py-space-sm bg-surface-container font-label-md text-label-md text-editorial-charcoal hover:bg-surface-variant transition-colors flex items-center gap-space-xs" id="toggle-view-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">flip_camera_ios</span>
+<span>Paneli Genişlət</span>
+</button>
+<button class="px-space-lg py-space-sm bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center gap-space-sm transition-all shadow-[3px_3px_0px_0px_#121212] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0px_0px_#121212]" id="trigger-ai-btn" type="button">
+<span class="material-symbols-outlined text-[20px] text-badge-streak">auto_fix_high</span>
+<span>DİM AI Qiymətləndir</span>
+</button>
+</div>
+</div>
+<!-- Main Editorial Workspace Split Screen -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- LEFT PANEL: Mövzu və DİM Təlimatı (Col 5) -->
+<section aria-label="Mövzu və DİM Təlimatları" class="lg:col-span-5 flex flex-col gap-space-md">
+<!-- Prompt Box Card -->
+<article class="bg-canvas-white p-space-lg shadow-sm flex flex-col gap-space-md relative overflow-hidden">
+<div class="w-1.5 h-full bg-secondary absolute left-0 top-0"></div>
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-secondary font-bold tracking-widest uppercase">
+              Rəsmi Sınaq Mövzusu • Tapşırıq #4
+            </span>
+<span class="bg-surface-container text-on-surface-variant font-label-caps text-label-caps px-space-xs py-[2px]">
+              Opinion / Argumentative
+            </span>
+</div>
+<div class="bg-reading-tint p-space-md border-l-2 border-editorial-charcoal">
+<blockquote class="font-reading-lead text-headline-sm text-editorial-charcoal italic leading-relaxed">
+              “Some people believe that online education will completely replace traditional schools in the near future. To what extent do you agree or disagree? Give reasons and examples from your personal knowledge and experience.”
+            </blockquote>
+</div>
+<!-- DİM Requirements Checklist -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<div class="flex items-center justify-between border-b border-rule-border pb-space-xs">
+<span class="font-label-md text-label-md font-bold text-editorial-charcoal uppercase tracking-wider">
+                DİM Qayda &amp; Struktur Standartı
+              </span>
+<span class="font-label-caps text-label-caps text-primary font-bold">150 - 200 SÖZ</span>
+</div>
+<ul class="flex flex-col gap-space-xs pt-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<li class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_box</span>
+<span><strong>Paraqraf 1:</strong> Giriş (Mövzunun parafrazı və aydın mövqe bildirişi - <em>Thesis Statement</em>).</span>
+</li>
+<li class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_box</span>
+<span><strong>Paraqraf 2 &amp; 3:</strong> Əsas hissə (Hər abzasda 1 arqument + faktiki izah və nümunə).</span>
+</li>
+<li class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_box</span>
+<span><strong>Paraqraf 4:</strong> Yekun nəticə (Mövqenin fərqli sözlərlə təkrarı, yeni fikir gətirilmədən).</span>
+</li>
+<li class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_box</span>
+<span><strong>Akademik Bağlayıcılar:</strong> Ən azı 5 fərqli rəsmi keçid sözünün düzgün istifadəsi.</span>
+</li>
+</ul>
+</div>
+</article>
+<!-- Collapsible Reference: Useful Expressions & Linkers -->
+<article class="bg-canvas-white shadow-sm flex flex-col divide-y divide-rule-border">
+<button class="p-space-md w-full flex items-center justify-between text-left hover:bg-surface-cream transition-colors" id="toggle-linkers-btn" type="button">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-editorial-charcoal text-[20px]">menu_book</span>
+<span class="font-label-lg text-label-lg font-bold text-editorial-charcoal">Faydalı İfadə və Birləşmələr (DİM C11 Toolkit)</span>
+</div>
+<span class="material-symbols-outlined text-editorial-charcoal transition-transform duration-200" id="linkers-icon">expand_more</span>
+</button>
+<div class="p-space-md flex flex-col gap-space-md bg-surface-bright" id="linkers-content">
+<!-- Group 1 -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-secondary font-bold uppercase tracking-wider">Mövqe və Baxış Bucaqları:</span>
+<div class="flex flex-wrap gap-space-xs">
+<span class="px-space-xs py-[2px] bg-canvas-white border border-rule-border font-label-md text-label-md text-editorial-charcoal cursor-pointer hover:bg-primary hover:text-on-primary transition-colors select-none" onclick="navigator.clipboard.writeText('It is widely asserted that')">It is widely asserted that</span>
+<span class="px-space-xs py-[2px] bg-canvas-white border border-rule-border font-label-md text-label-md text-editorial-charcoal cursor-pointer hover:bg-primary hover:text-on-primary transition-colors select-none" onclick="navigator.clipboard.writeText('From my perspective,')">From my perspective,</span>
+<span class="px-space-xs py-[2px] bg-canvas-white border border-rule-border font-label-md text-label-md text-editorial-charcoal cursor-pointer hover:bg-primary hover:text-on-primary transition-colors select-none" onclick="navigator.clipboard.writeText('I firmly maintain that')">I firmly maintain that</span>
+</div>
+</div>
+<!-- Group 2 -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-secondary font-bold uppercase tracking-wider">Təzad və Müqayisə (Contrast):</span>
+<div class="flex flex-wrap gap-space-xs">
+<span class="px-space-xs py-[2px] bg-canvas-white border border-rule-border font-label-md text-label-md text-editorial-charcoal cursor-pointer hover:bg-primary hover:text-on-primary transition-colors select-none" onclick="navigator.clipboard.writeText('Nevertheless,')">Nevertheless,</span>
+<span class="px-space-xs py-[2px] bg-canvas-white border border-rule-border font-label-md text-label-md text-editorial-charcoal cursor-pointer hover:bg-primary hover:text-on-primary transition-colors select-none" onclick="navigator.clipboard.writeText('On the other hand,')">On the other hand,</span>
+<span class="px-space-xs py-[2px] bg-canvas-white border border-rule-border font-label-md text-label-md text-editorial-charcoal cursor-pointer hover:bg-primary hover:text-on-primary transition-colors select-none" onclick="navigator.clipboard.writeText('In sharp contrast to')">In sharp contrast to</span>
+<span class="px-space-xs py-[2px] bg-canvas-white border border-rule-border font-label-md text-label-md text-editorial-charcoal cursor-pointer hover:bg-primary hover:text-on-primary transition-colors select-none" onclick="navigator.clipboard.writeText('Whereas')">Whereas</span>
+</div>
+</div>
+<!-- Group 3 -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-secondary font-bold uppercase tracking-wider">Nəticə və Səbəb (Cause &amp; Effect):</span>
+<div class="flex flex-wrap gap-space-xs">
+<span class="px-space-xs py-[2px] bg-canvas-white border border-rule-border font-label-md text-label-md text-editorial-charcoal cursor-pointer hover:bg-primary hover:text-on-primary transition-colors select-none" onclick="navigator.clipboard.writeText('Consequently,')">Consequently,</span>
+<span class="px-space-xs py-[2px] bg-canvas-white border border-rule-border font-label-md text-label-md text-editorial-charcoal cursor-pointer hover:bg-primary hover:text-on-primary transition-colors select-none" onclick="navigator.clipboard.writeText('This inevitably leads to')">This inevitably leads to</span>
+<span class="px-space-xs py-[2px] bg-canvas-white border border-rule-border font-label-md text-label-md text-editorial-charcoal cursor-pointer hover:bg-primary hover:text-on-primary transition-colors select-none" onclick="navigator.clipboard.writeText('To recapitalize,')">To recapitulate,</span>
+</div>
+</div>
+<p class="font-label-caps text-label-caps text-outline italic">
+              * İstənilən ifadəyə klikləyərək dərhal kopyalayın və inşanızda tətbiq edin.
+            </p>
+</div>
+</article>
+<!-- Examiner Tip Highlight Note -->
+<div class="bg-surface-cream p-space-md border border-editorial-charcoal flex gap-space-sm items-start">
+<span class="material-symbols-outlined text-secondary text-[24px] shrink-0">priority_high</span>
+<div class="flex flex-col gap-1">
+<span class="font-label-caps text-label-caps text-editorial-charcoal font-bold uppercase">DİM İmtahan Ekspertinin Qeydi:</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              150 sözdən az yazılmış inşalar qəbul edilərkən cərimə balı kəsilir (maksimal baldan 3-5 bal aşağı). 200 sözdən xeyli artıq yazmaq isə vaxt itkisinə və qrammatik səhv riskinə səbəb olur.
+            </p>
+</div>
+</div>
+</section>
+<!-- RIGHT PANEL: İnşa Redaktoru və Süni İntellekt Qiymətləndirməsi (Col 7) -->
+<section aria-label="İnşa Redaktoru" class="lg:col-span-7 flex flex-col gap-space-md">
+<!-- Live Editor Card -->
+<article class="bg-canvas-white p-space-lg shadow-sm flex flex-col gap-space-md">
+<!-- Editor Header Bar -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-sm border-b border-rule-border">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-lg text-label-lg font-bold text-editorial-charcoal">İnşa Mətni (Editor)</span>
+<span class="inline-flex items-center gap-1 font-label-caps text-label-caps px-space-xs py-[2px] bg-badge-streak text-editorial-charcoal font-bold">
+<span class="material-symbols-outlined text-[14px]">history_edu</span> DİM QƏBUL REJİMİ
+              </span>
+</div>
+<!-- Stats & Quick Actions -->
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Söz sayı:</span>
+<span class="font-label-lg text-label-lg font-bold text-primary px-space-xs py-[1px] bg-primary-fixed" id="word-count-badge">184 / 200</span>
+</div>
+<div class="h-4 w-[1px] bg-rule-border"></div>
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-editorial-charcoal flex items-center gap-1" id="save-draft-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">save</span>
+<span>Qaralama Saxla</span>
+</button>
+</div>
+</div>
+<!-- Essay Text Area / Input -->
+<div class="relative flex flex-col">
+<textarea class="w-full font-headline-md text-body-lg text-editorial-charcoal bg-surface-cream p-space-md leading-relaxed border-2 border-editorial-charcoal focus:outline-none focus:border-primary focus:bg-canvas-white transition-all resize-y" id="essay-input" placeholder="İnşanızı bu sahəyə yazın və ya yapışdırın..." rows="12">In recent years, educational technologies have advanced at an unprecedented pace. Many researchers argue that virtual learning platforms will completely substitute brick-and-mortar schools. From my perspective, while online education offers undeniable flexibility, it cannot entirely replace the holistic environment of traditional academic institutions.
+
+To begin with, physical classrooms cultivate essential social interpersonal skills that digital screens cannot simulate. Students learn cooperation, public speech, and critical empathy through spontaneous interactions with their peers and mentors. For instance, participating in school science laboratories requires direct teamwork and tactile experimentation. Consequently, relying solely on distance platforms would hinder young learners' communicative competencies.
+
+On the other hand, digital tools serve as powerful supplements rather than complete replacements. In regions with limited educational resources, online modules provide invaluable access to authoritative lectures. However, the emotional discipline provided by a physical teacher remains irreplaceable.
+
+To recapitulate, although remote platforms will continue to transform contemporary learning, traditional schools will maintain their pivotal role in youth socialization.</textarea>
+<div class="flex items-center justify-between text-outline font-label-caps text-label-caps pt-space-xs">
+<span id="auto-save-status">Son yadda saxlanma: 1 dəqiqə əvvəl (Avtomatik)</span>
+<span>Paraqraf sayı: 4 | Simvol: 1,189</span>
+</div>
+</div>
+<!-- Text Formatting Toolbar -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs border-t border-rule-border">
+<div class="flex items-center gap-space-xs">
+<button class="p-space-xs hover:bg-surface-container text-editorial-charcoal" title="Qalın" type="button">
+<span class="material-symbols-outlined text-[18px]">format_bold</span>
+</button>
+<button class="p-space-xs hover:bg-surface-container text-editorial-charcoal" title="Kursiv" type="button">
+<span class="material-symbols-outlined text-[18px]">format_italic</span>
+</button>
+<button class="p-space-xs hover:bg-surface-container text-editorial-charcoal" title="Abzas boşluğu" type="button">
+<span class="material-symbols-outlined text-[18px]">format_indent_increase</span>
+</button>
+<button class="p-space-xs hover:bg-surface-container text-editorial-charcoal" title="Təmizlə" type="button">
+<span class="material-symbols-outlined text-[18px]">format_clear</span>
+</button>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-caps text-label-caps text-outline-variant">Status: Qiymətləndirməyə Hazır</span>
+<button class="px-space-md py-space-xs bg-editorial-charcoal hover:bg-inverse-surface text-canvas-white font-label-md text-label-md flex items-center gap-1 transition-colors" id="re-evaluate-btn" type="button">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+                Yenidən Analiz Et
+              </button>
+</div>
+</div>
+</article>
+<!-- AI EVALUATION REPORT BOX (DİM Meyarları üzrə Rəsmi Qiymətləndirmə) -->
+<article class="bg-canvas-white p-space-lg shadow-sm flex flex-col gap-space-md border-t-4 border-primary">
+<!-- Score Summary Banner -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md pb-space-md border-b border-rule-border">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-caps text-label-caps bg-primary text-on-primary px-space-xs py-[2px] font-bold">DİM AI HESABATI</span>
+<span class="font-label-caps text-label-caps text-outline">Baxış Tarixi: May 2025</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-editorial-charcoal mt-1">
+                İnşa Nəticəsi &amp; Analitik Rəy
+              </h2>
+</div>
+<!-- Main Score Big Badge -->
+<div class="flex items-center gap-space-md bg-reading-tint px-space-md py-space-sm border-2 border-editorial-charcoal">
+<div class="flex flex-col text-right">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant font-bold">Yekun Bal</span>
+<span class="font-label-md text-label-md text-secondary font-bold">Yüksək Nəticə (90%)</span>
+</div>
+<div class="flex items-baseline">
+<span class="font-display-hero text-display-hero text-editorial-charcoal font-bold leading-none">27</span>
+<span class="font-headline-sm text-headline-sm text-outline font-normal">/30</span>
+</div>
+</div>
+</div>
+<!-- 3-Criteria Grid Breakdown -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
+<!-- Criterion 1: Vocabulary -->
+<div class="bg-surface-cream p-space-md border-t-2 border-secondary flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase text-outline-variant font-bold">Lüğət Ehtiyatı</span>
+<span class="font-label-lg text-label-lg font-bold text-editorial-charcoal">9 / 10</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 overflow-hidden">
+<div class="bg-secondary h-full" style="width: 90%;"></div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant pt-1">
+                Akademik C1 leksika: <em>unprecedented, interpersonal, irreplaceable</em>. Zəngin sinonimlər.
+              </p>
+</div>
+<!-- Criterion 2: Grammar -->
+<div class="bg-surface-cream p-space-md border-t-2 border-badge-streak flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase text-outline-variant font-bold">Qrammatik Dəqiqlik</span>
+<span class="font-label-lg text-label-lg font-bold text-editorial-charcoal">8 / 10</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 overflow-hidden">
+<div class="bg-badge-streak h-full" style="width: 80%;"></div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant pt-1">
+                Mürəkkəb cümlə konstruksiyaları dəqiqdir. 1 söz sırası və 1 artikl uyğunsuzluğu aşkarlandı.
+              </p>
+</div>
+<!-- Criterion 3: Cohesion & Coherence -->
+<div class="bg-surface-cream p-space-md border-t-2 border-primary flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase text-outline-variant font-bold">Struktur &amp; Əlaqə</span>
+<span class="font-label-lg text-label-lg font-bold text-editorial-charcoal">10 / 10</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 overflow-hidden">
+<div class="bg-primary h-full" style="width: 100%;"></div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant pt-1">
+                Mükəmməl 4 abzaslı struktur. Rəsmi bağlayıcılar cümlələr arasında axıcı keçid təmin edir.
+              </p>
+</div>
+</div>
+<!-- SƏHVLƏRİN TƏHLİLİ VƏ DÜZƏLİŞLƏR (Inline Error Highlighting & Recommendations) -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<span class="font-label-lg text-label-lg font-bold text-editorial-charcoal uppercase tracking-wider flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">troubleshoot</span>
+              DİM Tələbləri Üzrə Düzəlişlər və Üslub Təklifləri (2 Qeyd)
+            </span>
+<div class="flex flex-col gap-space-sm">
+<!-- Item 1: Grammar & Collocation Notice -->
+<div class="bg-reading-tint p-space-md border-l-4 border-secondary flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="bg-secondary text-canvas-white font-label-caps text-label-caps px-space-xs py-[1px] font-bold">QRAMMATİKA &amp; SÖZ BİRLƏŞMƏSİ</span>
+<span class="font-label-md text-label-md text-outline">Paraqraf 2, Cümlə 2</span>
+</div>
+<button class="text-primary hover:underline font-label-md text-label-md font-bold" onclick="applyCorrection(1)" type="button">Mətnə Tətbiq Et</button>
+</div>
+<div class="flex items-baseline gap-space-sm pt-1">
+<span class="line-through text-error font-body-md text-body-md">...learn cooperation, public speech, and critical empathy...</span>
+<span class="material-symbols-outlined text-[14px] text-outline">arrow_forward</span>
+<span class="text-primary font-bold font-body-md text-body-md">...learn cooperation, public speaking, and critical empathy...</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+<strong>İzah (Parallelism Qaydası):</strong> Sıralanan isimlər və ya fellər eyni qrammatik formada olmalıdır. <em>Public speaking</em> (gerundial noun phrase) forması <em>cooperation</em> ilə paralellik təşkil edir.
+                </p>
+</div>
+<!-- Item 2: Vocabulary Enhancement -->
+<div class="bg-reading-tint p-space-md border-l-4 border-badge-streak flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="bg-badge-streak text-editorial-charcoal font-label-caps text-label-caps px-space-xs py-[1px] font-bold">LÜĞƏT TƏKMİLLƏŞDİRMƏSİ (C1 BOOST)</span>
+<span class="font-label-md text-label-md text-outline">Paraqraf 3, Cümlə 1</span>
+</div>
+<button class="text-primary hover:underline font-label-md text-label-md font-bold" onclick="applyCorrection(2)" type="button">Mətnə Tətbiq Et</button>
+</div>
+<div class="flex items-baseline gap-space-sm pt-1">
+<span class="text-on-surface-variant font-body-md text-body-md">...serve as powerful supplements...</span>
+<span class="material-symbols-outlined text-[14px] text-outline">arrow_forward</span>
+<span class="text-primary font-bold font-body-md text-body-md">...serve as formidable pedagogical supplements...</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+<strong>İmtahan Məsləhəti:</strong> <em>Formidable pedagogical supplements</em> ifadəsi DİM 11-ci sinif imtahanında lüğət müxtəlifliyi üçün ən yüksək xal kateqoriyasına uyğundur.
+                </p>
+</div>
+</div>
+</div>
+<!-- Strengths & Official Examiner Conclusion -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md pt-space-xs">
+<div class="bg-surface-cream p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-primary font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">verified</span> Əsas Üstünlüklər
+              </span>
+<ul class="font-body-sm text-body-sm text-on-surface-variant flex flex-col gap-1 list-disc pl-4">
+<li>Girişdə irəli sürülən mövqe sona qədər aydın və ardıcıl qorunub.</li>
+<li>Bağlayıcı vasitələr (<em>To begin with, On the other hand, Consequently</em>) yerində və təbii işlədilib.</li>
+<li>Mətnin ümumi leksik zənginliyi 11-ci sinif DİM normativini 15% üstələyir.</li>
+</ul>
+</div>
+<div class="bg-surface-cream p-space-md flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-secondary font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">lightbulb</span> Növbəti Addım Üçün Tövsiyə
+              </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                İmtahan müddətində inşa üçün 30 dəqiqə ayırın. Növbəti sınaqda <strong>Problem &amp; Solution</strong> tipli mövzuları seçərək <em>modal fellər</em> (ought to, should be implemented) istifadəsini məşq edin.
+              </p>
+</div>
+</div>
+<!-- Bottom Action Confirmation -->
+<div class="flex items-center justify-between pt-space-sm border-t border-rule-border">
+<div class="flex items-center gap-space-xs text-outline font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[16px]">cloud_done</span>
+              İnşa nəticəsi şəxsi portfolioya və müəllim monitorinqinə göndərildi.
+            </div>
+<button class="px-space-md py-space-xs bg-canvas-white border-2 border-editorial-charcoal text-editorial-charcoal font-label-md text-label-md hover:bg-surface-container transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">print</span>
+              PDF Hesabatı Yüklə
+            </button>
+</div>
+</article>
+</section>
+</div>
+<!-- Editorial Broadsheet Footer Widget: Recent Exam Submissions & Peer Benchmark -->
+<section class="mt-space-lg pt-space-lg border-t-2 border-editorial-charcoal flex flex-col gap-space-md">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div>
+<span class="font-label-caps text-label-caps text-secondary uppercase font-bold tracking-widest">Abituriyent Statistikası</span>
+<h3 class="font-headline-sm text-headline-sm text-editorial-charcoal">Respublika Üzrə DİM Leksika və İnşa Reytinqi</h3>
+</div>
+<div class="flex items-center gap-space-md font-label-md text-label-md text-on-surface-variant">
+<span>Sizin Ümumi Ortalamanız: <strong class="text-editorial-charcoal">26.4 / 30</strong></span>
+<span class="h-3 w-[1px] bg-rule-border"></span>
+<span>Top 5% Şagird Sırasında</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="bg-canvas-white p-space-md border border-rule-border flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-outline uppercase">Yazılmış İnşalar</span>
+<span class="font-headline-md text-headline-md text-editorial-charcoal font-bold">18 Esse</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">DİM standartında 100% tamamlanma</span>
+</div>
+<div class="bg-canvas-white p-space-md border border-rule-border flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-outline uppercase">Ortalama Söz Ehtiyatı</span>
+<span class="font-headline-md text-headline-md text-editorial-charcoal font-bold">192 Söz</span>
+<span class="font-body-sm text-body-sm text-primary">Tələb olunan limit daxilində</span>
+</div>
+<div class="bg-canvas-white p-space-md border border-rule-border flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-outline uppercase">Ən Çox Edilən Qüsur</span>
+<span class="font-headline-md text-headline-md text-secondary font-bold">Articles (a/the)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Son 3 inşada 42% azalma müşahidə olunur</span>
+</div>
+<div class="bg-canvas-white p-space-md border border-rule-border flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-outline uppercase">Tövsiyə Olunan Növbəti Mövzu</span>
+<span class="font-headline-md text-headline-md text-editorial-charcoal font-bold truncate">Artificial Intelligence &amp; Ethics</span>
+<span class="font-body-sm text-body-sm text-primary underline cursor-pointer">Sınağa başla →</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+<script>
+  // Simple word count and UI interaction scripts
+  const essayInput = document.getElementById('essay-input');
+  const wordCountBadge = document.getElementById('word-count-badge');
+  const toggleLinkersBtn = document.getElementById('toggle-linkers-btn');
+  const linkersContent = document.getElementById('linkers-content');
+  const linkersIcon = document.getElementById('linkers-icon');
+
+  function updateWordCount() {
+    if (!essayInput) return;
+    const text = essayInput.value.trim();
+    const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+    wordCountBadge.textContent = `${words} / 200`;
+    
+    if (words < 150) {
+      wordCountBadge.className = "font-label-lg text-label-lg font-bold text-error px-space-xs py-[1px] bg-error-container";
+    } else if (words > 220) {
+      wordCountBadge.className = "font-label-lg text-label-lg font-bold text-secondary px-space-xs py-[1px] bg-secondary-fixed";
+    } else {
+      wordCountBadge.className = "font-label-lg text-label-lg font-bold text-primary px-space-xs py-[1px] bg-primary-fixed";
+    }
+  }
+
+  if (essayInput) {
+    essayInput.addEventListener('input', updateWordCount);
+  }
+
+  // Toggle collapsible linkers reference box
+  if (toggleLinkersBtn && linkersContent && linkersIcon) {
+    toggleLinkersBtn.addEventListener('click', () => {
+      const isHidden = linkersContent.classList.contains('hidden');
+      if (isHidden) {
+        linkersContent.classList.remove('hidden');
+        linkersIcon.textContent = 'expand_more';
+      } else {
+        linkersContent.classList.add('hidden');
+        linkersIcon.textContent = 'expand_less';
+      }
+    });
+  }
+
+  // Apply suggestion directly to text
+  window.applyCorrection = function(type) {
+    if (!essayInput) return;
+    if (type === 1) {
+      essayInput.value = essayInput.value.replace('public speech', 'public speaking');
+      alert('Qrammatik düzəliş mətnə uğurla əlavə olundu ("public speech" -> "public speaking")');
+    } else if (type === 2) {
+      essayInput.value = essayInput.value.replace('powerful supplements', 'formidable pedagogical supplements');
+      alert('Lüğət zənginləşdirməsi tətbiq edildi');
+    }
+    updateWordCount();
+  };
+
+  // Trigger evaluation button feedback
+  const triggerAiBtn = document.getElementById('trigger-ai-btn');
+  const reEvaluateBtn = document.getElementById('re-evaluate-btn');
+  function simulateEvaluation() {
+    const originalText = triggerAiBtn.innerHTML;
+    triggerAiBtn.innerHTML = `<span class="material-symbols-outlined text-[20px] animate-spin">sync</span><span>Analiz aparılır...</span>`;
+    setTimeout(() => {
+      triggerAiBtn.innerHTML = originalText;
+      alert('DİM Standartları üzrə AI Qiymətləndirməsi tamamlandı! Nəticə: 27/30');
+    }, 900);
+  }
+
+  if (triggerAiBtn) triggerAiBtn.addEventListener('click', simulateEvaluation);
+  if (reEvaluateBtn) reEvaluateBtn.addEventListener('click', simulateEvaluation);
+</script></main><footer class="w-full bg-editorial-charcoal text-canvas-white border-t-4 border-secondary"><div class="max-w-7xl mx-auto px-margin py-space-xl"><div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start pb-space-lg border-b border-inverse-surface"><div class="md:col-span-5 flex flex-col gap-space-sm"><div class="flex items-center gap-space-sm"><span class="font-display-hero text-headline-sm uppercase tracking-tight text-canvas-white">WordRun DİM</span><span class="font-label-caps text-label-caps bg-canvas-white text-editorial-charcoal px-space-xs py-[2px]">Abituriyent 2025</span></div><p class="font-body-sm text-body-sm text-outline-variant max-w-md">Dövlət İmtahan Mərkəzi (DİM) 11-ci sinif buraxılış və qəbul imtahanları standartlarına uyğunlaşdırılmış interaktiv İngilis dili hazırlıq və leksika platforması.</p><div class="pt-space-xs"><span class="font-label-caps text-label-caps text-badge-streak uppercase tracking-wider">DİM Qrammatika &amp; Leksika Proqramı ilə 100% Tam Uyğunluq</span></div></div><div class="md:col-span-4 flex flex-col gap-space-xs"><span class="font-label-caps text-label-caps text-outline-variant uppercase tracking-wider mb-space-xs">Müəllif &amp; Əlaqə Məlumatı</span><span class="font-headline-sm text-headline-sm text-canvas-white">Ayan Jafarli</span><span class="font-body-sm text-body-sm text-outline-variant">Platformanın Yaradıcısı &amp; Tədris Kuratoru</span><a class="inline-flex items-center gap-space-xs font-label-lg text-label-lg text-canvas-white hover:text-badge-streak transition-colors pt-space-xs" href="tel:+994503185810"><span class="material-symbols-outlined text-[18px]">call</span><span>+994 50 318 58 10</span></a></div><div class="md:col-span-3 flex flex-col gap-space-xs"><span class="font-label-caps text-label-caps text-outline-variant uppercase tracking-wider mb-space-xs">Sürətli Keçidlər</span><div class="flex flex-col gap-space-xs font-label-md text-label-md"><a class="text-outline-variant hover:text-canvas-white transition-colors" data-path="vocabulary-flashcards" href="#">Lüğət &amp; DİM Kartları</a><a class="text-outline-variant hover:text-canvas-white transition-colors" data-path="reading-comprehension" href="#">Oxu Mətnləri (Reading)</a><a class="text-outline-variant hover:text-canvas-white transition-colors" data-path="essay-ai-evaluation" href="#">Sınaq İnşaları &amp; Rubriklər</a><a class="text-outline-variant hover:text-canvas-white transition-colors" data-path="admin-teacher-panel" href="#">Müəllim Monitorinqi</a></div></div></div><div class="pt-space-md flex flex-col md:flex-row items-center justify-between gap-space-md text-outline-variant font-label-caps text-label-caps"><span>Created by Ayan Jafarli | WordRun Educational Technologies © 2025. Bütün hüquqlar qorunur.</span><div class="flex items-center gap-space-md"><span>DİM Standartı: 11-ci Sinif İngilis Dili</span><span>|</span><span>Dil seçimi: AZ / RU</span></div></div></div></footer></body></html>

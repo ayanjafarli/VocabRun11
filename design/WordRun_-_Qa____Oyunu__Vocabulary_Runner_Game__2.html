@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+
+<html class="light" lang="az"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<title>WordRun Runner Oyunu - Canlı İnteraktiv Oyun | DİM 11-ci Sinif</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&amp;family=Work+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+
+    /* Custom Runner Animation & Effects */
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 12px rgba(0, 109, 239, 0.7)); }
+      50% { filter: drop-shadow(0 0 24px rgba(255, 184, 0, 0.9)); }
+    }
+    @keyframes portalGleam {
+      0% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-4px) scale(1.02); }
+      100% { transform: translateY(0px) scale(1); }
+    }
+    @keyframes runnerFootstep {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-8px) rotate(-3deg); }
+      75% { transform: translateY(-6px) rotate(3deg); }
+    }
+    @keyframes dustTrail {
+      0% { opacity: 0.8; transform: scale(0.6) translateY(0); }
+      100% { opacity: 0; transform: scale(1.4) translateY(16px); }
+    }
+    .runner-bobbing {
+      animation: runnerFootstep 0.38s infinite cubic-bezier(0.4, 0, 0.6, 1);
+    }
+    .gate-glow {
+      animation: portalGleam 2.2s infinite ease-in-out;
+    }
+    .speed-lines {
+      background: repeating-linear-gradient(180deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 40px, transparent 40px, transparent 80px);
+    }
+    .dust-particle {
+      animation: dustTrail 0.5s infinite linear;
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed": "#001a43",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a",
+            "reading-tint": "#F4F4F6",
+            "primary": "#0056bf",
+            "inverse-primary": "#afc6ff",
+            "surface-tint": "#0059c6",
+            "secondary-fixed": "#ffdad4",
+            "rule-border": "#E2E2E6",
+            "on-tertiary-fixed-variant": "#604100",
+            "error-container": "#ffdad6",
+            "outline-variant": "#c2c6d7",
+            "canvas-white": "#FFFFFF",
+            "badge-streak": "#FFB800",
+            "on-tertiary-fixed": "#281900",
+            "on-tertiary": "#ffffff",
+            "secondary": "#bb0402",
+            "surface-bright": "#fcf9f8",
+            "surface-container-low": "#f6f3f2",
+            "surface": "#fcf9f8",
+            "surface-cream": "#F9F9FB",
+            "error": "#ba1a1a",
+            "inverse-surface": "#303030",
+            "secondary-fixed-dim": "#ffb4a8",
+            "tertiary-fixed-dim": "#ffba3a",
+            "outline": "#727786",
+            "on-error": "#ffffff",
+            "tertiary-container": "#9a6a00",
+            "editorial-charcoal": "#121212",
+            "surface-container": "#f0eded",
+            "on-secondary": "#ffffff",
+            "primary-fixed": "#d9e2ff",
+            "tertiary-fixed": "#ffdead",
+            "inverse-on-surface": "#f3f0ef",
+            "secondary-container": "#e02a1b",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#fbf9ff",
+            "on-surface-variant": "#424754",
+            "surface-dim": "#dcd9d9",
+            "on-secondary-fixed": "#410000",
+            "surface-variant": "#e5e2e1",
+            "surface-container-highest": "#e5e2e1",
+            "on-secondary-fixed-variant": "#930000",
+            "on-primary-fixed-variant": "#004398",
+            "on-background": "#1b1c1c",
+            "on-surface": "#1b1c1c",
+            "on-tertiary-container": "#fff9f6",
+            "on-secondary-container": "#fffbff",
+            "primary-container": "#006def",
+            "surface-container-high": "#eae7e7",
+            "background": "#fcf9f8",
+            "tertiary": "#7a5300",
+            "primary-fixed-dim": "#afc6ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter-mobile": "1rem",
+            "margin-mobile": "1rem",
+            "space-md": "1rem",
+            "space-xxl": "4rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "gutter": "1.5rem",
+            "margin": "2.5rem"
+          },
+          "fontFamily": {
+            "headline-md": ["\"Source Serif 4\""],
+            "headline-lg-mobile": ["\"Source Serif 4\""],
+            "label-caps": ["Work Sans"],
+            "reading-lead": ["\"Source Serif 4\""],
+            "headline-lg": ["\"Source Serif 4\""],
+            "headline-sm": ["\"Source Serif 4\""],
+            "body-lg": ["Work Sans"],
+            "display-hero": ["\"Source Serif 4\""],
+            "body-md": ["Work Sans"],
+            "display-hero-mobile": ["\"Source Serif 4\""],
+            "label-lg": ["Work Sans"],
+            "label-md": ["Work Sans"],
+            "body-sm": ["Work Sans"],
+            "mono": ["\"JetBrains Mono\"", "monospace"]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" }],
+            "reading-lead": ["22px", { "lineHeight": "34px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "display-hero": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-hero-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-background font-body-md text-on-surface antialiased selection:bg-badge-streak selection:text-editorial-charcoal">
+<!-- ================= TOP HEADER (BBC Editorial Standard) ================= -->
+<header class="fixed top-0 left-0 w-full z-50">
+<div class="bg-editorial-charcoal text-canvas-white border-t-[3px] border-secondary shadow-md">
+<div class="max-w-7xl mx-auto px-margin h-16 flex items-center justify-between gap-space-md">
+<!-- Logo & Syllabus Tag -->
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-2">
+<span class="font-display-hero text-2xl font-bold tracking-tight text-canvas-white">Word<span class="text-secondary italic">Run</span></span>
+</div>
+<div class="h-6 w-[1px] bg-outline/60"></div>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-canvas-white bg-secondary px-space-sm py-space-xs font-bold shadow-sm">DİM 11-ci SİNİF</span>
+</div>
+<!-- Right Side: Streak, XP, Language, Notifications, User -->
+<div class="flex items-center gap-space-lg">
+<div class="hidden md:flex items-center gap-space-sm">
+<div class="flex items-center gap-space-xs bg-badge-streak text-editorial-charcoal px-space-sm py-space-xs font-label-md text-label-md font-bold shadow-sm">
+<span class="material-symbols-outlined text-[18px]">local_fire_department</span>
+<span>14 GÜN STREAK</span>
+</div>
+<div class="flex items-center gap-space-xs bg-inverse-surface text-canvas-white px-space-sm py-space-xs font-label-md text-label-md border border-white/10">
+<span class="material-symbols-outlined text-[18px] text-badge-streak">star</span>
+<span class="font-bold" id="nav-xp-counter">2,450 XP</span>
+</div>
+</div>
+<!-- AZ / RU Switcher -->
+<div class="inline-flex items-center border border-canvas-white/60 p-[2px]">
+<button class="px-space-sm py-[2px] bg-canvas-white text-editorial-charcoal font-label-caps text-label-caps font-bold" type="button">AZ</button>
+<button class="px-space-sm py-[2px] text-canvas-white hover:bg-inverse-surface font-label-caps text-label-caps transition-colors" type="button">RU</button>
+</div>
+<!-- Notification Bell -->
+<button aria-label="Bildirişlər" class="relative text-canvas-white p-space-xs hover:bg-inverse-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-secondary rounded-full animate-ping"></span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<!-- User Profile -->
+<div class="flex items-center gap-space-sm pl-space-sm border-l border-white/10">
+<div class="hidden lg:flex flex-col text-right">
+<span class="font-label-md text-label-md text-canvas-white font-bold leading-tight">Ayan Cəfərli</span>
+<span class="font-label-caps text-label-caps text-outline-variant leading-tight">11-ci Sinif Şagirdi</span>
+</div>
+<div class="w-9 h-9 rounded-full bg-primary ring-2 ring-badge-streak flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Second Level Broadhead Editorial Navigation Strip -->
+<div class="bg-canvas-white border-b-2 border-editorial-charcoal shadow-sm">
+<div class="max-w-7xl mx-auto px-margin h-14 flex items-center">
+<nav class="flex items-center gap-space-xs overflow-x-auto py-space-xs" data-active-classes="bg-editorial-charcoal text-canvas-white font-bold">
+<a class="px-space-md py-space-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors" data-path="dashboard" href="#">Ana Səhifə / Dashboard</a>
+<a class="px-space-md py-space-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors" data-path="units" href="#">Bölmələr (Units)</a>
+<a class="px-space-md py-space-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors" data-path="vocabulary-flashcards" href="#">Lüğət (Vocabulary &amp; Flashcards)</a>
+<a aria-current="page" class="px-space-md py-space-sm whitespace-nowrap transition-colors bg-editorial-charcoal text-canvas-white font-bold flex items-center gap-1.5" data-path="runner-game" href="#">
+<span class="w-2 h-2 rounded-full bg-badge-streak animate-pulse"></span>
+            WordRun Runner Oyunu (Game)
+          </a>
+<a class="px-space-md py-space-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors" data-path="reading-comprehension" href="#">Oxu (Reading Comprehension)</a>
+<a class="px-space-md py-space-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors" data-path="essay-ai-evaluation" href="#">İnşa &amp; AI Qiymətləndirmə (Essay &amp; AI)</a>
+<a class="px-space-md py-space-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors" data-path="admin-teacher-panel" href="#">Admin / Müəllim Paneli</a>
+</nav>
+</div>
+</div>
+</header>
+<!-- ================= MAIN CONTENT WRAPPER ================= -->
+<main class="w-full pt-[124px] bg-background min-h-screen">
+<div class="flex flex-col w-full">
+<!-- ================= BROADCAST HUD METRICS BAR ================= -->
+<section class="w-full bg-editorial-charcoal text-canvas-white border-b border-inverse-surface">
+<div class="max-w-7xl mx-auto px-margin py-space-sm flex flex-wrap items-center justify-between gap-space-md">
+<!-- Stage & Setting Metadata -->
+<div class="flex items-center gap-space-md">
+<span class="bg-secondary text-canvas-white font-label-caps text-label-caps uppercase px-space-sm py-1 font-bold tracking-wider">MƏRHƏLƏ 04</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-canvas-white leading-tight font-bold">Ancient Silk Road Fortress</span>
+<span class="font-label-caps text-label-caps text-badge-streak uppercase tracking-widest mt-0.5">DİM 11-ci Sinif • Qədim İpək Yolu Arenası</span>
+</div>
+</div>
+<!-- Live Metrics Counters -->
+<div class="flex flex-wrap items-center gap-space-md">
+<!-- Score Counter -->
+<div class="flex flex-col bg-inverse-surface px-space-md py-1 min-w-[125px] border-l-2 border-primary">
+<span class="font-label-caps text-label-caps text-outline-variant uppercase">Xal / Score</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-md text-headline-md text-canvas-white font-bold leading-none font-mono" id="player-score">3,240</span>
+<span class="font-label-caps text-label-caps text-badge-streak font-bold">PTS</span>
+</div>
+</div>
+<!-- Combo Multiplier -->
+<div class="flex flex-col bg-badge-streak text-editorial-charcoal px-space-md py-1 min-w-[110px]">
+<span class="font-label-caps text-label-caps uppercase text-editorial-charcoal/80 font-bold">Kombinasiya</span>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">local_fire_department</span>
+<span class="font-headline-sm text-headline-sm font-bold leading-none font-mono" id="combo-display">x5 COMBO</span>
+</div>
+</div>
+<!-- Lives / Health Status -->
+<div class="flex flex-col bg-inverse-surface px-space-md py-1 border-l-2 border-secondary">
+<span class="font-label-caps text-label-caps text-outline-variant uppercase">Canlar / Lives</span>
+<div class="flex items-center gap-1 mt-0.5 text-secondary" id="lives-container">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+</div>
+<!-- Game Sound Controls & Helpers -->
+<div class="flex items-center gap-space-xs pl-space-xs">
+<button class="flex items-center gap-1 px-space-sm py-1 bg-inverse-surface hover:bg-white/10 text-canvas-white font-label-caps text-label-caps transition-colors border border-white/10" id="toggle-music" title="Musiqi Rejimi" type="button">
+<span class="material-symbols-outlined text-[16px] text-badge-streak" id="music-icon">music_note</span>
+<span id="music-text">Musiqi: ON</span>
+</button>
+<button class="flex items-center gap-1 px-space-sm py-1 bg-inverse-surface hover:bg-white/10 text-canvas-white font-label-caps text-label-caps transition-colors border border-white/10" id="toggle-sfx" title="Səs Effektləri" type="button">
+<span class="material-symbols-outlined text-[16px] text-badge-streak" id="sfx-icon">volume_up</span>
+<span id="sfx-text">Səs: ON</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Pacing Gauge & Level Progress Bar -->
+<section class="w-full bg-surface-container-high py-space-xs px-margin border-b border-rule-border">
+<div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-space-md text-on-surface-variant font-label-caps text-label-caps">
+<div class="flex items-center gap-space-md">
+<span class="inline-flex items-center gap-1.5 font-bold text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary animate-ping"></span>
+              CANLI QAÇIŞ REJİMİ
+            </span>
+<span class="text-outline">/</span>
+<span>Sürət: <strong>32 km/s</strong> (DİM Sürətli Qapı Seçimi)</span>
+<span class="text-outline">/</span>
+<span>Hədəf Bal: <strong>4,000 PTS</strong> (Mərhələ Keçidi üçün)</span>
+</div>
+<div class="flex items-center gap-space-sm w-80">
+<span class="text-on-surface font-bold uppercase">Mərhələ Tərəqqisi:</span>
+<div class="flex-1 bg-surface-variant h-2.5 overflow-hidden">
+<div class="bg-primary h-full transition-all duration-500 ease-out" id="stage-progress-fill" style="width: 81%;"></div>
+</div>
+<span class="font-bold text-on-surface font-mono" id="stage-progress-text">81%</span>
+</div>
+</div>
+</section>
+<!-- ================= LIVE PLAYABLE RUNNER GAME VIEWPORT ================= -->
+<main class="w-full max-w-7xl mx-auto px-margin py-space-lg flex flex-col gap-space-lg">
+<!-- Visual Game Arena Container (Min-height 520px, Interactive Canvas Simulation) -->
+<div class="relative w-full h-[540px] bg-editorial-charcoal overflow-hidden shadow-2xl border-4 border-editorial-charcoal flex flex-col justify-between select-none" id="game-arena-container">
+<!-- Background Atmospheric Parallax Fort Backdrop -->
+<div class="absolute inset-0 opacity-40 bg-cover bg-center transition-transform duration-700 ease-out" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDbq-5Oj65OOLE8WekrgmLDHlJ9q80PErkD6MNhNc_xltbBwgGO7B0lFmJfjqEFEC8IVGWKkcZeNsDjSq9mvv85oJLt6XWLiT9CpXSn2GFpzQqEWd1zHk9pUamB3FtMIscx9NVM_X52eJbR97WXPzZ1zrdShcGf8AGOBvCefLi7tzTecTgDK1htf4FS1o9DHyCztCgy0j7Pee6plx4-0h3R49gH1mIXYK_bHwKWhQ');"></div>
+<!-- Speed lines & Dust particles simulation overlay -->
+<div class="absolute inset-0 pointer-events-none speed-lines opacity-25"></div>
+<!-- Top HUD Overlay: Active Lexical Prompt Banner -->
+<div class="relative z-30 w-full p-space-md flex flex-col gap-2 bg-gradient-to-b from-editorial-charcoal/95 via-editorial-charcoal/80 to-transparent">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="bg-badge-streak text-editorial-charcoal px-2 py-0.5 font-label-caps text-label-caps uppercase font-bold tracking-wider shadow">Leksik Qapı #04</span>
+<span class="text-canvas-white font-label-md text-label-md tracking-wider flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-secondary text-[18px]">travel_explore</span>
+                  DİM BURAXILIŞ VƏ QƏBUL PROQRAMI
+                </span>
+</div>
+<!-- Live Countdown Clock -->
+<div class="flex items-center gap-space-xs bg-black/80 px-space-md py-1 border border-badge-streak/50 text-canvas-white font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[18px] text-badge-streak">timer</span>
+<span class="text-outline-variant">QALAN VAXT:</span>
+<span class="font-bold text-badge-streak text-base font-mono" id="countdown-timer">08.0s</span>
+</div>
+</div>
+<!-- Big Unmistakable Prompt Header -->
+<div class="bg-canvas-white text-editorial-charcoal px-space-lg py-space-sm shadow-2xl border-l-4 border-primary max-w-4xl mx-auto w-full text-center">
+<div class="flex items-center justify-center gap-space-xs text-secondary font-label-caps text-label-caps uppercase tracking-widest font-bold">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>AZƏRBAYCAN DİLİNDƏ MƏNA:</span>
+</div>
+<h1 class="font-display-hero text-headline-lg font-bold text-editorial-charcoal tracking-tight leading-snug">
+                "Özünəinam / İnam" <span class="text-primary italic">— Düzgün Qapıya Qaç!</span>
+</h1>
+<div class="mt-0.5 text-on-surface-variant font-label-caps text-label-caps">
+<span>KONTEKST: "Sharafat has immense <strong class="text-editorial-charcoal underline underline-offset-4 decoration-badge-streak">[ ... ]</strong> in her analytical speaking capability."</span>
+</div>
+</div>
+<!-- Time Depletion Bar -->
+<div class="w-full max-w-4xl mx-auto h-1.5 bg-black/60 overflow-hidden">
+<div class="bg-badge-streak h-full transition-all duration-100 ease-linear" id="timer-bar" style="width: 100%;"></div>
+</div>
+</div>
+<!-- Middle & Ground Arena: 3D Approach Perspective Lanes & Floating Gates -->
+<div class="relative z-20 flex-1 flex flex-col justify-end items-center overflow-hidden">
+<!-- 3 Glowing Approaching 3D Energy Gates (Top-to-Center Horizon) -->
+<div class="w-full max-w-4xl px-4 flex justify-between items-center gap-4 mb-2">
+<!-- Gate A (Target: Confidence) -->
+<div class="flex-1 gate-glow cursor-pointer transition-all duration-300 transform hover:scale-105" id="gate-a-visual" onclick="triggerLaneSwitch(0, 'A')">
+<div class="bg-gradient-to-b from-primary/90 to-primary text-canvas-white p-3 border-2 border-badge-streak/80 shadow-[0_0_25px_rgba(0,109,239,0.8)] text-center">
+<div class="flex items-center justify-between text-[11px] font-label-caps uppercase font-bold text-badge-streak mb-1">
+<span>Qapı A</span>
+<span class="bg-black/40 px-1 py-0.5 text-white">Sol Zolaq [1]</span>
+</div>
+<span class="font-headline-md text-headline-md font-bold text-canvas-white block tracking-wide">Confidence</span>
+<span class="text-xs text-white/80 italic">/ˈkɒnfɪdəns/ • (noun)</span>
+</div>
+<div class="w-full h-2 bg-primary/60 blur-sm"></div>
+</div>
+<!-- Gate B (Target: Essential) -->
+<div class="flex-1 gate-glow cursor-pointer transition-all duration-300 transform hover:scale-105" id="gate-b-visual" onclick="triggerLaneSwitch(1, 'B')">
+<div class="bg-gradient-to-b from-editorial-charcoal/90 to-inverse-surface text-canvas-white p-3 border-2 border-white/30 shadow-[0_0_20px_rgba(0,0,0,0.6)] text-center">
+<div class="flex items-center justify-between text-[11px] font-label-caps uppercase font-bold text-outline-variant mb-1">
+<span>Qapı B</span>
+<span class="bg-black/40 px-1 py-0.5 text-white">Mərkəz [2]</span>
+</div>
+<span class="font-headline-md text-headline-md font-bold text-canvas-white block tracking-wide">Essential</span>
+<span class="text-xs text-white/80 italic">/ɪˈsenʃl/ • (adj)</span>
+</div>
+<div class="w-full h-2 bg-white/20 blur-sm"></div>
+</div>
+<!-- Gate C (Target: Connected) -->
+<div class="flex-1 gate-glow cursor-pointer transition-all duration-300 transform hover:scale-105" id="gate-c-visual" onclick="triggerLaneSwitch(2, 'C')">
+<div class="bg-gradient-to-b from-editorial-charcoal/90 to-inverse-surface text-canvas-white p-3 border-2 border-white/30 shadow-[0_0_20px_rgba(0,0,0,0.6)] text-center">
+<div class="flex items-center justify-between text-[11px] font-label-caps uppercase font-bold text-outline-variant mb-1">
+<span>Qapı C</span>
+<span class="bg-black/40 px-1 py-0.5 text-white">Sağ Zolaq [3]</span>
+</div>
+<span class="font-headline-md text-headline-md font-bold text-canvas-white block tracking-wide">Connected</span>
+<span class="text-xs text-white/80 italic">/kəˈnektɪd/ • (adj)</span>
+</div>
+<div class="w-full h-2 bg-white/20 blur-sm"></div>
+</div>
+</div>
+<!-- Perspective 3-Lane Highway Floor Grid -->
+<div class="relative w-full max-w-4xl h-44 flex items-end justify-center">
+<!-- Lane Floor SVG with perspective lines -->
+<svg class="absolute inset-0 w-full h-full text-canvas-white/25 pointer-events-none" preserveaspectratio="none" viewbox="0 0 800 180">
+<defs>
+<lineargradient id="roadGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#121212" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#202226" stop-opacity="0.9"></stop>
+</lineargradient>
+</defs>
+<polygon fill="url(#roadGrad)" points="120,0 680,0 780,180 20,180"></polygon>
+<!-- Converging Divider Lines -->
+<line stroke="currentColor" stroke-dasharray="10,8" stroke-width="3" x1="300" x2="270" y1="0" y2="180"></line>
+<line stroke="currentColor" stroke-dasharray="10,8" stroke-width="3" x1="500" x2="530" y1="0" y2="180"></line>
+<!-- Outer borders -->
+<line opacity="0.6" stroke="#FFB800" stroke-width="4" x1="120" x2="20" y1="0" y2="180"></line>
+<line opacity="0.6" stroke="#FFB800" stroke-width="4" x1="680" x2="780" y1="0" y2="180"></line>
+</svg>
+<!-- Clickable Floor Lane Zones -->
+<div class="absolute inset-0 flex z-10">
+<div class="flex-1 cursor-pointer hover:bg-primary/10 transition-colors" onclick="triggerLaneSwitch(0, 'A')" title="Sol Zolağa Keç (Qapı A)"></div>
+<div class="flex-1 cursor-pointer hover:bg-badge-streak/10 transition-colors" onclick="triggerLaneSwitch(1, 'B')" title="Mərkəzi Zolağa Keç (Qapı B)"></div>
+<div class="flex-1 cursor-pointer hover:bg-secondary/10 transition-colors" onclick="triggerLaneSwitch(2, 'C')" title="Sağ Zolağa Keç (Qapı C)"></div>
+</div>
+<!-- Dynamic Animated Character Runner Sprite (Transforms smoothly across 3 lanes: -260px, 0px, 260px) -->
+<div class="relative z-30 flex flex-col items-center pb-2 transition-all duration-300 ease-out" id="runner-avatar-container" style="transform: translateX(-260px);">
+<!-- Character & Dynamic Effects -->
+<div class="relative flex flex-col items-center">
+<!-- Dust Kick Particles -->
+<div class="absolute -bottom-2 -left-3 w-4 h-4 rounded-full bg-badge-streak/70 dust-particle"></div>
+<div class="absolute -bottom-1 -right-3 w-3 h-3 rounded-full bg-white/60 dust-particle"></div>
+<!-- Animated Runner Sprite Character -->
+<div class="runner-bobbing relative w-16 h-16 bg-badge-streak rounded-full ring-4 ring-editorial-charcoal shadow-[0_10px_25px_rgba(255,184,0,0.8)] flex items-center justify-center text-editorial-charcoal font-bold">
+<span class="material-symbols-outlined text-[36px]">directions_run</span>
+<!-- Active Lane Mini Tag -->
+<span class="absolute -top-3 bg-editorial-charcoal text-badge-streak text-[10px] font-mono px-1.5 py-0.2 border border-badge-streak font-bold" id="runner-lane-tag">SOL [A]</span>
+</div>
+<!-- Dynamic Floor Contact Shadow -->
+<div class="w-14 h-3 bg-black/80 rounded-full blur-[2px] mt-1 scale-y-75"></div>
+</div>
+</div>
+</div>
+<!-- Instant Dynamic Feedback Bar -->
+<div class="relative z-30 w-full bg-primary text-on-primary py-2 px-margin flex items-center justify-between text-label-caps font-label-caps transition-colors duration-200" id="feedback-alert">
+<div class="flex items-center gap-space-sm" id="feedback-message-left">
+<span class="material-symbols-outlined text-[20px] text-badge-streak">bolt</span>
+<span class="tracking-wider uppercase font-bold">+200 XP! DƏQİQ TULLANIŞ (PERFECT LEAP)</span>
+<span class="text-canvas-white/60">|</span>
+<span class="text-canvas-white">Doğru cavab: Qapı A — "Confidence"</span>
+</div>
+<div class="flex items-center gap-space-xs text-badge-streak font-bold" id="feedback-message-right">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>STREAK BOOST: AKTİV (x5)</span>
+</div>
+</div>
+</div>
+<!-- Celebration Overlay Particles (Hidden by default, triggered on correct) -->
+<div class="absolute inset-0 pointer-events-none z-40 hidden flex items-center justify-center bg-primary/20 backdrop-blur-[1px] transition-all" id="celebration-overlay">
+<div class="bg-editorial-charcoal text-canvas-white border-2 border-badge-streak px-space-xl py-space-md shadow-2xl flex flex-col items-center animate-bounce text-center">
+<span class="material-symbols-outlined text-badge-streak text-[44px]">military_tech</span>
+<span class="font-headline-md text-headline-md text-badge-streak font-bold mt-1">DOĞRU QAPI! PERFECT LEAP!</span>
+<p class="font-label-caps text-label-caps text-canvas-white/90 mt-1">+200 XP • KOMBİNASİYA ARTIRILDI!</p>
+</div>
+</div>
+</div>
+<!-- ================= RUNNING LANE ACTION CARDS (A, B, C) ================= -->
+<section class="flex flex-col gap-space-xs">
+<div class="flex flex-wrap items-center justify-between gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-editorial-charcoal font-bold">
+              Qaçış Zolağını Seçin (Select Your Runner Gate Lane):
+            </h2>
+<span class="font-label-caps text-label-caps text-outline-variant uppercase">
+              Klaviatura ilə idarə: <strong class="text-editorial-charcoal">[ 1 ] [ 2 ] [ 3 ]</strong> və ya <strong class="text-editorial-charcoal">[ A ] [ B ] [ C ]</strong> / Ox düymələri [←] [↓] [→]
+            </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mt-1">
+<!-- Option A (Target Answer) -->
+<button class="group relative bg-canvas-white p-space-lg text-left shadow-md hover:bg-reading-tint border-2 border-primary transition-all duration-150 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-primary" id="choice-a" onclick="triggerLaneSwitch(0, 'A')" type="button">
+<div class="flex items-start justify-between">
+<span class="w-10 h-10 bg-primary text-on-primary flex items-center justify-center font-label-lg text-label-lg font-bold shadow-sm">A</span>
+<span class="bg-primary/10 text-primary font-label-caps text-label-caps px-space-xs py-0.5 uppercase font-bold">Zolaq 01 • Sol</span>
+</div>
+<div class="mt-space-md">
+<div class="flex items-baseline gap-space-xs">
+<h3 class="font-headline-md text-headline-md text-primary font-bold">Confidence</h3>
+<span class="text-outline-variant font-body-sm text-body-sm italic">/ˈkɒnfɪdəns/</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs leading-normal">
+                  İsim (noun). Öz gücünə və bacarığına qəti inam, arxayınlıq hissi.
+                </p>
+</div>
+<div class="mt-space-md pt-space-sm border-t border-rule-border flex items-center justify-between text-primary font-label-caps text-label-caps font-bold">
+<span class="flex items-center gap-1 group-hover:underline">
+<span>BU QAPIYA QAÇ</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</span>
+<span class="bg-primary text-canvas-white px-space-xs py-0.5">DİM 100% UYĞUN</span>
+</div>
+</button>
+<!-- Option B -->
+<button class="group relative bg-canvas-white p-space-lg text-left shadow-md hover:bg-reading-tint border-2 border-transparent hover:border-editorial-charcoal transition-all duration-150 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-editorial-charcoal" id="choice-b" onclick="triggerLaneSwitch(1, 'B')" type="button">
+<div class="flex items-start justify-between">
+<span class="w-10 h-10 bg-editorial-charcoal text-canvas-white flex items-center justify-center font-label-lg text-label-lg font-bold shadow-sm">B</span>
+<span class="bg-surface-variant text-on-surface-variant font-label-caps text-label-caps px-space-xs py-0.5 uppercase font-bold">Zolaq 02 • Mərkəz</span>
+</div>
+<div class="mt-space-md">
+<div class="flex items-baseline gap-space-xs">
+<h3 class="font-headline-md text-headline-md text-editorial-charcoal font-bold">Essential</h3>
+<span class="text-outline-variant font-body-sm text-body-sm italic">/ɪˈsenʃl/</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs leading-normal">
+                  Sifət (adj). Əsas, zəruri, vacib, ayrılmaz tərkib hissəsi.
+                </p>
+</div>
+<div class="mt-space-md pt-space-sm border-t border-rule-border flex items-center justify-between text-outline font-label-caps text-label-caps font-bold">
+<span class="flex items-center gap-1 group-hover:text-editorial-charcoal">
+<span>ZOLAĞI DƏYİŞ</span>
+<span class="material-symbols-outlined text-[16px]">shuffle</span>
+</span>
+<span class="text-outline-variant">Unit 4 Vocab</span>
+</div>
+</button>
+<!-- Option C -->
+<button class="group relative bg-canvas-white p-space-lg text-left shadow-md hover:bg-reading-tint border-2 border-transparent hover:border-editorial-charcoal transition-all duration-150 transform hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-editorial-charcoal" id="choice-c" onclick="triggerLaneSwitch(2, 'C')" type="button">
+<div class="flex items-start justify-between">
+<span class="w-10 h-10 bg-editorial-charcoal text-canvas-white flex items-center justify-center font-label-lg text-label-lg font-bold shadow-sm">C</span>
+<span class="bg-surface-variant text-on-surface-variant font-label-caps text-label-caps px-space-xs py-0.5 uppercase font-bold">Zolaq 03 • Sağ</span>
+</div>
+<div class="mt-space-md">
+<div class="flex items-baseline gap-space-xs">
+<h3 class="font-headline-md text-headline-md text-editorial-charcoal font-bold">Connected</h3>
+<span class="text-outline-variant font-body-sm text-body-sm italic">/kəˈnektɪd/</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs leading-normal">
+                  Sifət (adj). Əlaqəli, birləşdirilmiş, qohumluğu olan.
+                </p>
+</div>
+<div class="mt-space-md pt-space-sm border-t border-rule-border flex items-center justify-between text-outline font-label-caps text-label-caps font-bold">
+<span class="flex items-center gap-1 group-hover:text-editorial-charcoal">
+<span>ZOLAĞI DƏYİŞ</span>
+<span class="material-symbols-outlined text-[16px]">shuffle</span>
+</span>
+<span class="text-outline-variant">Unit 2 Vocab</span>
+</div>
+</button>
+</div>
+</section>
+<!-- ================= EDUCATIONAL DİM EXAM PANEL ================= -->
+<section class="bg-surface-cream border-2 border-rule-border p-space-lg shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-space-lg">
+<div class="flex items-start gap-space-md max-w-3xl">
+<div class="p-space-sm bg-primary text-on-primary shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[28px]">school</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-secondary uppercase tracking-widest font-bold">DİM İmtahan Müşahidəsi &amp; Tipik Tələlər</span>
+<h4 class="font-headline-sm text-headline-sm text-editorial-charcoal font-bold mt-0.5">Niyə "Confidence" Doğrudur?</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
+                Dövlət İmtahan Mərkəzi 11-ci sinif buraxılış testlərində abituriyentlərin ən çox qarışdırdığı cütlük <strong>Confidence</strong> (özünəinam) və <strong>Confidential</strong> (məxfi, sirr saxlanılan) terminləridir. Söz kökü latın mənşəli <em>confidere</em> (etibar etmək, inanmaq) feilindən yaranmışdır.
+              </p>
+</div>
+</div>
+<!-- Pronunciation Button with wave feedback -->
+<button class="shrink-0 flex items-center gap-space-xs bg-canvas-white hover:bg-reading-tint border border-rule-border px-space-md py-space-sm text-editorial-charcoal font-label-md text-label-md shadow-sm transition-all" id="btn-pronounce" onclick="playPronunciation()" type="button">
+<span class="material-symbols-outlined text-primary text-[22px]" id="audio-wave-icon">volume_up</span>
+<span class="font-bold">Britaniya Tələffüzü (RP)</span>
+<span class="font-label-caps text-label-caps bg-primary/10 text-primary px-1.5 py-0.5">/ˈkɒnfɪdəns/</span>
+</button>
+</section>
+<!-- ================= 10 ACTIVE DİM WORDS & CONTROLS ================= -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start mb-space-xl">
+<!-- 10 Vocabulary Words List (8 Cols) -->
+<div class="lg:col-span-8 bg-canvas-white p-space-lg shadow-md border border-rule-border flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-xs border-b border-rule-border">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-editorial-charcoal font-bold">Bu Mərhələdə Hədəf Alınan 10 DİM Sözü</h3>
+<span class="font-label-caps text-label-caps text-outline-variant uppercase">4-cü Səviyyə Leksik Bankı • Ancient Silk Road Fortress</span>
+</div>
+<span class="font-label-caps text-label-caps bg-secondary text-canvas-white px-space-sm py-space-xs font-bold">10/10 AKTİV</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<!-- Word 1 -->
+<div class="flex items-center justify-between p-space-sm bg-reading-tint border-l-2 border-primary">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 bg-editorial-charcoal text-canvas-white font-label-caps text-label-caps flex items-center justify-center font-bold">01</span>
+<div>
+<div class="flex items-center gap-1">
+<p class="font-label-lg text-label-lg font-bold text-editorial-charcoal">Confidence</p>
+<span class="material-symbols-outlined text-badge-streak text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Özünəinam / İnam</p>
+</div>
+</div>
+<button class="text-outline hover:text-primary transition-colors p-1" onclick="playWordAudio('Confidence', '/ˈkɒnfɪdəns/')" title="Tələffüzü dinlə" type="button">
+<span class="material-symbols-outlined text-[18px]">volume_up</span>
+</button>
+</div>
+<!-- Word 2 -->
+<div class="flex items-center justify-between p-space-sm bg-reading-tint border-l-2 border-badge-streak">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 bg-editorial-charcoal text-canvas-white font-label-caps text-label-caps flex items-center justify-center font-bold">02</span>
+<div>
+<div class="flex items-center gap-1">
+<p class="font-label-lg text-label-lg font-bold text-editorial-charcoal">Heritage</p>
+<span class="material-symbols-outlined text-badge-streak text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">İrs / Mədəni sərvət</p>
+</div>
+</div>
+<button class="text-outline hover:text-primary transition-colors p-1" onclick="playWordAudio('Heritage', '/ˈherɪtɪdʒ/')" title="Tələffüzü dinlə" type="button">
+<span class="material-symbols-outlined text-[18px]">volume_up</span>
+</button>
+</div>
+<!-- Word 3 -->
+<div class="flex items-center justify-between p-space-sm bg-reading-tint border-l-2 border-badge-streak">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 bg-editorial-charcoal text-canvas-white font-label-caps text-label-caps flex items-center justify-center font-bold">03</span>
+<div>
+<div class="flex items-center gap-1">
+<p class="font-label-lg text-label-lg font-bold text-editorial-charcoal">Persevere</p>
+<span class="material-symbols-outlined text-badge-streak text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Əzmlə dözmək / Davam etmək</p>
+</div>
+</div>
+<button class="text-outline hover:text-primary transition-colors p-1" onclick="playWordAudio('Persevere', '/ˌpɜːsɪˈvɪə/')" title="Tələffüzü dinlə" type="button">
+<span class="material-symbols-outlined text-[18px]">volume_up</span>
+</button>
+</div>
+<!-- Word 4 -->
+<div class="flex items-center justify-between p-space-sm bg-reading-tint border-l-2 border-badge-streak">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 bg-editorial-charcoal text-canvas-white font-label-caps text-label-caps flex items-center justify-center font-bold">04</span>
+<div>
+<div class="flex items-center gap-1">
+<p class="font-label-lg text-label-lg font-bold text-editorial-charcoal">Fortress</p>
+<span class="material-symbols-outlined text-badge-streak text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Qala / İstehkam</p>
+</div>
+</div>
+<button class="text-outline hover:text-primary transition-colors p-1" onclick="playWordAudio('Fortress', '/ˈfɔːtrəs/')" title="Tələffüzü dinlə" type="button">
+<span class="material-symbols-outlined text-[18px]">volume_up</span>
+</button>
+</div>
+<!-- Word 5 -->
+<div class="flex items-center justify-between p-space-sm bg-reading-tint border-l-2 border-badge-streak">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 bg-editorial-charcoal text-canvas-white font-label-caps text-label-caps flex items-center justify-center font-bold">05</span>
+<div>
+<div class="flex items-center gap-1">
+<p class="font-label-lg text-label-lg font-bold text-editorial-charcoal">Essential</p>
+<span class="material-symbols-outlined text-badge-streak text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Zəruri / Əsas</p>
+</div>
+</div>
+<button class="text-outline hover:text-primary transition-colors p-1" onclick="playWordAudio('Essential', '/ɪˈsenʃl/')" title="Tələffüzü dinlə" type="button">
+<span class="material-symbols-outlined text-[18px]">volume_up</span>
+</button>
+</div>
+<!-- Word 6 -->
+<div class="flex items-center justify-between p-space-sm bg-reading-tint border-l-2 border-badge-streak">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 bg-editorial-charcoal text-canvas-white font-label-caps text-label-caps flex items-center justify-center font-bold">06</span>
+<div>
+<div class="flex items-center gap-1">
+<p class="font-label-lg text-label-lg font-bold text-editorial-charcoal">Obstacle</p>
+<span class="material-symbols-outlined text-badge-streak text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Maneə / Çətinlik</p>
+</div>
+</div>
+<button class="text-outline hover:text-primary transition-colors p-1" onclick="playWordAudio('Obstacle', '/ˈɒbstəkl/')" title="Tələffüzü dinlə" type="button">
+<span class="material-symbols-outlined text-[18px]">volume_up</span>
+</button>
+</div>
+<!-- Word 7 -->
+<div class="flex items-center justify-between p-space-sm bg-reading-tint border-l-2 border-badge-streak">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 bg-editorial-charcoal text-canvas-white font-label-caps text-label-caps flex items-center justify-center font-bold">07</span>
+<div>
+<div class="flex items-center gap-1">
+<p class="font-label-lg text-label-lg font-bold text-editorial-charcoal">Endeavor</p>
+<span class="material-symbols-outlined text-badge-streak text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cəhd / Təşəbbüs</p>
+</div>
+</div>
+<button class="text-outline hover:text-primary transition-colors p-1" onclick="playWordAudio('Endeavor', '/ɪnˈdevər/')" title="Tələffüzü dinlə" type="button">
+<span class="material-symbols-outlined text-[18px]">volume_up</span>
+</button>
+</div>
+<!-- Word 8 -->
+<div class="flex items-center justify-between p-space-sm bg-reading-tint border-l-2 border-badge-streak">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 bg-editorial-charcoal text-canvas-white font-label-caps text-label-caps flex items-center justify-center font-bold">08</span>
+<div>
+<div class="flex items-center gap-1">
+<p class="font-label-lg text-label-lg font-bold text-editorial-charcoal">Abundant</p>
+<span class="material-symbols-outlined text-badge-streak text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Bol / Bərəkətli</p>
+</div>
+</div>
+<button class="text-outline hover:text-primary transition-colors p-1" onclick="playWordAudio('Abundant', '/əˈbʌndənt/')" title="Tələffüzü dinlə" type="button">
+<span class="material-symbols-outlined text-[18px]">volume_up</span>
+</button>
+</div>
+<!-- Word 9 -->
+<div class="flex items-center justify-between p-space-sm bg-reading-tint border-l-2 border-badge-streak">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 bg-editorial-charcoal text-canvas-white font-label-caps text-label-caps flex items-center justify-center font-bold">09</span>
+<div>
+<div class="flex items-center gap-1">
+<p class="font-label-lg text-label-lg font-bold text-editorial-charcoal">Profound</p>
+<span class="material-symbols-outlined text-badge-streak text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Dərin / Təsirli</p>
+</div>
+</div>
+<button class="text-outline hover:text-primary transition-colors p-1" onclick="playWordAudio('Profound', '/prəˈfaʊnd/')" title="Tələffüzü dinlə" type="button">
+<span class="material-symbols-outlined text-[18px]">volume_up</span>
+</button>
+</div>
+<!-- Word 10 -->
+<div class="flex items-center justify-between p-space-sm bg-reading-tint border-l-2 border-badge-streak">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 bg-editorial-charcoal text-canvas-white font-label-caps text-label-caps flex items-center justify-center font-bold">10</span>
+<div>
+<div class="flex items-center gap-1">
+<p class="font-label-lg text-label-lg font-bold text-editorial-charcoal">Peculiar</p>
+<span class="material-symbols-outlined text-badge-streak text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Qəribə / Özünəməxsus</p>
+</div>
+</div>
+<button class="text-outline hover:text-primary transition-colors p-1" onclick="playWordAudio('Peculiar', '/pɪˈkjuːliə/')" title="Tələffüzü dinlə" type="button">
+<span class="material-symbols-outlined text-[18px]">volume_up</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Action Controls & DİM Assurance (4 Cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-md">
+<!-- Controls Drawer -->
+<div class="bg-canvas-white p-space-lg shadow-md border border-rule-border flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-xs border-b border-rule-border">
+<h4 class="font-headline-sm text-headline-sm text-editorial-charcoal font-bold">Oyun İdarəetmə Paneli</h4>
+<span class="material-symbols-outlined text-outline">tune</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Oyunu fasiləyə verə bilər, cari mərhələni yenidən başladaraq kombinasiyanı qoruya və ya kifayət qədər xal topladıqda növbəti mərhələyə keçə bilərsiniz.
+              </p>
+<div class="flex flex-col gap-space-xs">
+<!-- Pause Button -->
+<button class="w-full flex items-center justify-center gap-space-xs py-space-sm px-space-md bg-canvas-white hover:bg-reading-tint border border-rule-border text-editorial-charcoal font-label-md text-label-md transition-colors shadow-sm font-bold" id="btn-pause" onclick="togglePauseGame()" type="button">
+<span class="material-symbols-outlined text-[20px]" id="pause-icon">pause</span>
+<span id="pause-text">Fasilə / Pause Game (Boşluq / Space)</span>
+</button>
+<!-- Restart Button -->
+<button class="w-full flex items-center justify-center gap-space-xs py-space-sm px-space-md bg-canvas-white hover:bg-reading-tint border border-rule-border text-editorial-charcoal font-label-md text-label-md transition-colors shadow-sm font-bold" id="btn-restart" onclick="restartStage()" type="button">
+<span class="material-symbols-outlined text-[20px]">restart_alt</span>
+<span>Yenidən Başla / Restart Level</span>
+</button>
+<!-- Next Level Button -->
+<button class="w-full flex items-center justify-between py-space-sm px-space-md bg-surface-variant text-outline font-label-md text-label-md cursor-not-allowed opacity-80" disabled="" id="btn-next-level" type="button">
+<span class="flex items-center gap-space-xs font-bold">
+<span class="material-symbols-outlined text-[20px]">lock</span>
+<span>Növbəti Mərhələ / Next Level</span>
+</span>
+<span class="font-label-caps text-label-caps bg-surface-container text-outline px-space-xs py-0.5" id="pts-needed-label">560 PTS LAZIMDIR</span>
+</button>
+</div>
+</div>
+<!-- 100% DİM Alignment Badge Box -->
+<div class="bg-editorial-charcoal text-canvas-white p-space-md shadow-md border-l-4 border-badge-streak flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-badge-streak text-[30px] shrink-0">verified_user</span>
+<div>
+<h5 class="font-label-lg text-label-lg font-bold">100% Rəsmi DİM Standartı</h5>
+<p class="font-body-sm text-body-sm text-outline-variant mt-0.5 leading-snug">
+                  Bütün tapşırıqlar və lüğət tərkibi Azərbaycan Respublikası Elm və Təhsil Nazirliyi və DİM 11-ci sinif buraxılış imtahanı çərçivə proqramına əsaslanır.
+                </p>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</main>
+<!-- ================= CREATOR FOOTER ================= -->
+<footer class="w-full bg-editorial-charcoal text-canvas-white border-t-4 border-secondary">
+<div class="max-w-7xl mx-auto px-margin py-space-xl">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start pb-space-lg border-b border-inverse-surface">
+<!-- Brand Summary -->
+<div class="md:col-span-5 flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="font-display-hero text-headline-sm uppercase tracking-tight text-canvas-white font-bold">WordRun DİM</span>
+<span class="font-label-caps text-label-caps bg-canvas-white text-editorial-charcoal px-space-sm py-[2px] font-bold">Abituriyent 2025</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline-variant max-w-md">
+            Dövlət İmtahan Mərkəzi (DİM) 11-ci sinif buraxılış və qəbul imtahanları standartlarına uyğunlaşdırılmış interaktiv İngilis dili hazırlıq və leksika platforması.
+          </p>
+<div class="pt-space-xs">
+<span class="font-label-caps text-label-caps text-badge-streak uppercase tracking-wider font-bold">
+              DİM Qrammatika &amp; Leksika Proqramı ilə 100% Tam Uyğunluq
+            </span>
+</div>
+</div>
+<!-- Exact Creator & Contact Credentials -->
+<div class="md:col-span-4 flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-outline-variant uppercase tracking-wider mb-space-xs font-bold">Müəllif &amp; Əlaqə Məlumatı</span>
+<span class="font-headline-sm text-headline-sm text-canvas-white font-bold">Created by Ayan Jafarli</span>
+<span class="font-body-sm text-body-sm text-outline-variant">Platformanın Yaradıcısı &amp; Tədris Kuratoru</span>
+<div class="pt-space-xs">
+<a class="inline-flex items-center gap-space-xs font-label-lg text-label-lg text-canvas-white hover:text-badge-streak transition-colors font-bold bg-inverse-surface px-3 py-1.5 border border-white/10" href="tel:+994503185810">
+<span class="material-symbols-outlined text-[20px] text-badge-streak">call</span>
+<span>+994 50 318 58 10</span>
+</a>
+</div>
+</div>
+<!-- Quick Links -->
+<div class="md:col-span-3 flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-outline-variant uppercase tracking-wider mb-space-xs font-bold">Sürətli Keçidlər</span>
+<div class="flex flex-col gap-space-xs font-label-md text-label-md">
+<a class="text-outline-variant hover:text-canvas-white transition-colors" data-path="vocabulary-flashcards" href="#">Lüğət &amp; DİM Kartları</a>
+<a class="text-outline-variant hover:text-canvas-white transition-colors" data-path="reading-comprehension" href="#">Oxu Mətnləri (Reading)</a>
+<a class="text-outline-variant hover:text-canvas-white transition-colors" data-path="essay-ai-evaluation" href="#">Sınaq İnşaları &amp; Rubriklər</a>
+<a class="text-outline-variant hover:text-canvas-white transition-colors" data-path="admin-teacher-panel" href="#">Müəllim Monitorinqi</a>
+</div>
+</div>
+</div>
+<!-- Copyright Bar -->
+<div class="pt-space-md flex flex-col md:flex-row items-center justify-between gap-space-md text-outline-variant font-label-caps text-label-caps">
+<span>Created by Ayan Jafarli | Contact: +994 50 318 58 10 | WordRun Educational Technologies © 2025. Bütün hüquqlar qorunur.</span>
+<div class="flex items-center gap-space-md">
+<span class="text-badge-streak font-bold">DİM 11-ci sinif İngilis dili kurikulumu uyğunluğu</span>
+<span>|</span>
+<span>Dil seçimi: AZ / RU</span>
+</div>
+</div>
+</div>
+</footer>
+<!-- ================= FULL INTERACTIVE RUNNER ENGINE SCRIPT ================= -->
+<script>
+    (function() {
+      // Game State Variables
+      const LANE_POSITIONS = [-260, 0, 260]; // Left (A), Center (B), Right (C) in pixels
+      const LANE_TAGS = ['SOL [A]', 'MƏRKƏZ [B]', 'SAĞ [C]'];
+      let currentLaneIdx = 0; // Starts at Lane A
+      let score = 3240;
+      let combo = 5;
+      let userXP = 2450;
+      let lives = 3;
+      let isPaused = false;
+      let musicActive = true;
+      let sfxActive = true;
+      let timeLeft = 8.0;
+      let timerInterval = null;
+
+      // DOM Elements
+      const runnerContainer = document.getElementById('runner-avatar-container');
+      const runnerTag = document.getElementById('runner-lane-tag');
+      const playerScore = document.getElementById('player-score');
+      const comboDisplay = document.getElementById('combo-display');
+      const navXpCounter = document.getElementById('nav-xp-counter');
+      const feedbackAlert = document.getElementById('feedback-alert');
+      const feedbackLeft = document.getElementById('feedback-message-left');
+      const feedbackRight = document.getElementById('feedback-message-right');
+      const countdownTimer = document.getElementById('countdown-timer');
+      const timerBar = document.getElementById('timer-bar');
+      const celebrationOverlay = document.getElementById('celebration-overlay');
+      const pauseIcon = document.getElementById('pause-icon');
+      const pauseText = document.getElementById('pause-text');
+      const stageProgressFill = document.getElementById('stage-progress-fill');
+      const stageProgressText = document.getElementById('stage-progress-text');
+      const ptsNeededLabel = document.getElementById('pts-needed-label');
+      const btnNextLevel = document.getElementById('btn-next-level');
+
+      // Beep / Tone Synthesizer for High-Quality Feedback Without External Sound Assets
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      let audioCtx = null;
+
+      function playTone(freq, type, duration) {
+        if (!sfxActive) return;
+        try {
+          if (!audioCtx) audioCtx = new AudioCtx();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch(e) {}
+      }
+
+      // Play Sound Effects
+      function playLeapSound(correct) {
+        if (correct) {
+          playTone(523.25, 'sine', 0.12); // C5
+          setTimeout(() => playTone(659.25, 'sine', 0.18), 100); // E5
+          setTimeout(() => playTone(783.99, 'triangle', 0.28), 200); // G5
+        } else {
+          playTone(220, 'sawtooth', 0.25);
+          setTimeout(() => playTone(180, 'sawtooth', 0.3), 150);
+        }
+      }
+
+      // Core Lane Switch & Choice Evaluation
+      window.triggerLaneSwitch = function(laneIdx, choiceLetter) {
+        if (isPaused) return;
+
+        currentLaneIdx = laneIdx;
+        if (runnerContainer) {
+          runnerContainer.style.transform = `translateX(${LANE_POSITIONS[laneIdx]}px)`;
+        }
+        if (runnerTag) {
+          runnerTag.textContent = LANE_TAGS[laneIdx];
+        }
+
+        // Evaluate Selection: 'A' is correct ('Confidence')
+        if (choiceLetter === 'A') {
+          score += 200;
+          userXP += 50;
+          combo++;
+          playLeapSound(true);
+
+          if (playerScore) playerScore.textContent = score.toLocaleString();
+          if (navXpCounter) navXpCounter.textContent = `${userXP.toLocaleString()} XP`;
+          if (comboDisplay) comboDisplay.textContent = `x${combo} COMBO`;
+
+          // Progress level towards 4000 PTS
+          const progressPercent = Math.min(100, Math.round((score / 4000) * 100));
+          if (stageProgressFill) stageProgressFill.style.width = `${progressPercent}%`;
+          if (stageProgressText) stageProgressText.textContent = `${progressPercent}%`;
+
+          const needed = Math.max(0, 4000 - score);
+          if (needed <= 0) {
+            if (ptsNeededLabel) ptsNeededLabel.textContent = 'MƏRHƏLƏ HAZIRDIR!';
+            if (btnNextLevel) {
+              btnNextLevel.disabled = false;
+              btnNextLevel.classList.remove('bg-surface-variant', 'text-outline', 'cursor-not-allowed', 'opacity-80');
+              btnNextLevel.classList.add('bg-secondary', 'text-canvas-white', 'hover:bg-secondary/90', 'cursor-pointer');
+            }
+          } else {
+            if (ptsNeededLabel) ptsNeededLabel.textContent = `${needed} PTS LAZIMDIR`;
+          }
+
+          // Visual Feedback Strip (Correct - Blue/Primary)
+          if (feedbackAlert) {
+            feedbackAlert.classList.remove('bg-secondary');
+            feedbackAlert.classList.add('bg-primary');
+          }
+          if (feedbackLeft) {
+            feedbackLeft.innerHTML = `
+              <span class="material-symbols-outlined text-[20px] text-badge-streak">bolt</span>
+              <span class="tracking-wider uppercase font-bold">+200 XP! DƏQİQ TULLANIŞ (PERFECT LEAP)</span>
+              <span class="text-canvas-white/60">|</span>
+              <span class="text-canvas-white">Doğru cavab: Qapı A — "Confidence"</span>
+            `;
+          }
+          if (feedbackRight) {
+            feedbackRight.innerHTML = `
+              <span class="material-symbols-outlined text-[18px]">verified</span>
+              <span>STREAK BOOST: AKTİV (x${combo})</span>
+            `;
+          }
+
+          // Pop Celebration Particle Overlay
+          if (celebrationOverlay) {
+            celebrationOverlay.classList.remove('hidden');
+            setTimeout(() => {
+              celebrationOverlay.classList.add('hidden');
+            }, 1000);
+          }
+
+          // Reset Timer
+          resetCountdown();
+
+        } else {
+          // Wrong Gate Selected
+          combo = 1;
+          lives = Math.max(0, lives - 1);
+          score = Math.max(0, score - 50);
+          playLeapSound(false);
+
+          if (playerScore) playerScore.textContent = score.toLocaleString();
+          if (comboDisplay) comboDisplay.textContent = `x1 COMBO`;
+
+          // Update Health Hearts
+          updateLivesDisplay();
+
+          // Visual Feedback Strip (Wrong - Red/Secondary)
+          if (feedbackAlert) {
+            feedbackAlert.classList.remove('bg-primary');
+            feedbackAlert.classList.add('bg-secondary');
+          }
+          if (feedbackLeft) {
+            feedbackLeft.innerHTML = `
+              <span class="material-symbols-outlined text-[20px] text-canvas-white">warning</span>
+              <span class="tracking-wider uppercase font-bold">SƏHV QAPI! -50 BAL</span>
+              <span class="text-canvas-white/60">|</span>
+              <span class="text-canvas-white">Düzgün qapı A zolağında idi ("Confidence").</span>
+            `;
+          }
+          if (feedbackRight) {
+            feedbackRight.innerHTML = `
+              <span class="material-symbols-outlined text-[18px]">heart_broken</span>
+              <span>KOMBİNASİYA SIFIRLANDI</span>
+            `;
+          }
+        }
+      };
+
+      function updateLivesDisplay() {
+        const livesCont = document.getElementById('lives-container');
+        if (!livesCont) return;
+        let html = '';
+        for (let i = 0; i < 3; i++) {
+          if (i < lives) {
+            html += `<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span>`;
+          } else {
+            html += `<span class="material-symbols-outlined text-[20px] text-outline/50">favorite</span>`;
+          }
+        }
+        livesCont.innerHTML = html;
+      }
+
+      // Keyboard Listeners
+      window.addEventListener('keydown', (e) => {
+        const key = e.key.toLowerCase();
+        if (key === '1' || key === 'a' || key === 'arrowleft') {
+          e.preventDefault();
+          window.triggerLaneSwitch(0, 'A');
+        } else if (key === '2' || key === 'b' || key === 'arrowdown') {
+          e.preventDefault();
+          window.triggerLaneSwitch(1, 'B');
+        } else if (key === '3' || key === 'c' || key === 'arrowright') {
+          e.preventDefault();
+          window.triggerLaneSwitch(2, 'C');
+        } else if (key === ' ') {
+          e.preventDefault();
+          togglePauseGame();
+        }
+      });
+
+      // Countdown Timer Mechanism
+      function startCountdown() {
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+          if (isPaused) return;
+          timeLeft -= 0.1;
+          if (timeLeft <= 0) {
+            timeLeft = 8.0;
+            // Time ran out -> Penalty & Reset
+            window.triggerLaneSwitch(1, 'B'); // trigger default miss
+          }
+          if (countdownTimer) countdownTimer.textContent = `${timeLeft.toFixed(1)}s`;
+          if (timerBar) {
+            const pct = (timeLeft / 8.0) * 100;
+            timerBar.style.width = `${pct}%`;
+          }
+        }, 100);
+      }
+
+      function resetCountdown() {
+        timeLeft = 8.0;
+        if (countdownTimer) countdownTimer.textContent = '08.0s';
+        if (timerBar) timerBar.style.width = '100%';
+      }
+
+      startCountdown();
+
+      // Pause/Resume Handler
+      window.togglePauseGame = function() {
+        isPaused = !isPaused;
+        if (pauseIcon && pauseText) {
+          if (isPaused) {
+            pauseIcon.textContent = 'play_arrow';
+            pauseText.textContent = 'Davam et / Resume Game (Space)';
+          } else {
+            pauseIcon.textContent = 'pause';
+            pauseText.textContent = 'Fasilə / Pause Game (Boşluq / Space)';
+          }
+        }
+      };
+
+      // Restart Level
+      window.restartStage = function() {
+        score = 3240;
+        combo = 5;
+        lives = 3;
+        isPaused = false;
+        resetCountdown();
+        updateLivesDisplay();
+        if (playerScore) playerScore.textContent = '3,240';
+        if (comboDisplay) comboDisplay.textContent = 'x5 COMBO';
+        if (pauseIcon) pauseIcon.textContent = 'pause';
+        if (pauseText) pauseText.textContent = 'Fasilə / Pause Game (Boşluq / Space)';
+        window.triggerLaneSwitch(0, 'A');
+      };
+
+      // Sound FX & Music Toggles
+      const toggleMusicBtn = document.getElementById('toggle-music');
+      const toggleSfxBtn = document.getElementById('toggle-sfx');
+      const musicIcon = document.getElementById('music-icon');
+      const musicText = document.getElementById('music-text');
+      const sfxIcon = document.getElementById('sfx-icon');
+      const sfxText = document.getElementById('sfx-text');
+
+      if (toggleMusicBtn) {
+        toggleMusicBtn.addEventListener('click', () => {
+          musicActive = !musicActive;
+          if (musicIcon) musicIcon.textContent = musicActive ? 'music_note' : 'music_off';
+          if (musicText) musicText.textContent = `Musiqi: ${musicActive ? 'ON' : 'OFF'}`;
+        });
+      }
+
+      if (toggleSfxBtn) {
+        toggleSfxBtn.addEventListener('click', () => {
+          sfxActive = !sfxActive;
+          if (sfxIcon) sfxIcon.textContent = sfxActive ? 'volume_up' : 'volume_off';
+          if (sfxText) sfxText.textContent = `Səs: ${sfxActive ? 'ON' : 'OFF'}`;
+        });
+      }
+
+      // Audio Speech / Pronunciation Simulation with Wave Animation
+      window.playPronunciation = function() {
+        playTone(440, 'triangle', 0.2);
+        const icon = document.getElementById('audio-wave-icon');
+        if (icon) {
+          icon.textContent = 'graphic_eq';
+          setTimeout(() => {
+            icon.textContent = 'volume_up';
+          }, 900);
+        }
+        if ('speechSynthesis' in window) {
+          const utter = new SpeechSynthesisUtterance('Confidence');
+          utter.lang = 'en-GB';
+          utter.rate = 0.9;
+          window.speechSynthesis.speak(utter);
+        }
+      };
+
+      window.playWordAudio = function(word, ipa) {
+        playTone(500, 'sine', 0.15);
+        if ('speechSynthesis' in window) {
+          const utter = new SpeechSynthesisUtterance(word);
+          utter.lang = 'en-GB';
+          utter.rate = 0.9;
+          window.speechSynthesis.speak(utter);
+        }
+      };
+
+    })();
+  </script>
+</body></html>

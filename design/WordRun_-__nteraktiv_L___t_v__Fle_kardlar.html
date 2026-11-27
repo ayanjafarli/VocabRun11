@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+
+<html class="light" lang="az"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Work+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-primary-fixed": "#001a43",
+          "surface-container-lowest": "#ffffff",
+          "on-error-container": "#93000a",
+          "reading-tint": "#F4F4F6",
+          "primary": "#0056bf",
+          "inverse-primary": "#afc6ff",
+          "surface-tint": "#0059c6",
+          "secondary-fixed": "#ffdad4",
+          "rule-border": "#E2E2E6",
+          "on-tertiary-fixed-variant": "#604100",
+          "error-container": "#ffdad6",
+          "outline-variant": "#c2c6d7",
+          "canvas-white": "#FFFFFF",
+          "badge-streak": "#FFB800",
+          "on-tertiary-fixed": "#281900",
+          "on-tertiary": "#ffffff",
+          "secondary": "#bb0402",
+          "surface-bright": "#fcf9f8",
+          "surface-container-low": "#f6f3f2",
+          "surface": "#fcf9f8",
+          "surface-cream": "#F9F9FB",
+          "error": "#ba1a1a",
+          "inverse-surface": "#303030",
+          "secondary-fixed-dim": "#ffb4a8",
+          "tertiary-fixed-dim": "#ffba3a",
+          "outline": "#727786",
+          "on-error": "#ffffff",
+          "tertiary-container": "#9a6a00",
+          "editorial-charcoal": "#121212",
+          "surface-container": "#f0eded",
+          "on-secondary": "#ffffff",
+          "primary-fixed": "#d9e2ff",
+          "tertiary-fixed": "#ffdead",
+          "inverse-on-surface": "#f3f0ef",
+          "secondary-container": "#e02a1b",
+          "on-primary": "#ffffff",
+          "on-primary-container": "#fbf9ff",
+          "on-surface-variant": "#424754",
+          "surface-dim": "#dcd9d9",
+          "on-secondary-fixed": "#410000",
+          "surface-variant": "#e5e2e1",
+          "surface-container-highest": "#e5e2e1",
+          "on-secondary-fixed-variant": "#930000",
+          "on-primary-fixed-variant": "#004398",
+          "on-background": "#1b1c1c",
+          "on-surface": "#1b1c1c",
+          "on-tertiary-container": "#fff9f6",
+          "on-secondary-container": "#fffbff",
+          "primary-container": "#006def",
+          "surface-container-high": "#eae7e7",
+          "background": "#fcf9f8",
+          "tertiary": "#7a5300",
+          "primary-fixed-dim": "#afc6ff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "gutter-mobile": "1rem",
+          "margin-mobile": "1rem",
+          "space-md": "1rem",
+          "space-xxl": "4rem",
+          "space-xs": "0.25rem",
+          "space-lg": "1.5rem",
+          "space-sm": "0.5rem",
+          "space-xl": "2.5rem",
+          "gutter": "1.5rem",
+          "margin": "2.5rem"
+        },
+        "fontFamily": {
+          "headline-md": [
+            "\"Source Serif 4\""
+          ],
+          "headline-lg-mobile": [
+            "\"Source Serif 4\""
+          ],
+          "label-caps": [
+            "Work Sans"
+          ],
+          "reading-lead": [
+            "\"Source Serif 4\""
+          ],
+          "headline-lg": [
+            "\"Source Serif 4\""
+          ],
+          "headline-sm": [
+            "\"Source Serif 4\""
+          ],
+          "body-lg": [
+            "Work Sans"
+          ],
+          "display-hero": [
+            "\"Source Serif 4\""
+          ],
+          "body-md": [
+            "Work Sans"
+          ],
+          "display-hero-mobile": [
+            "\"Source Serif 4\""
+          ],
+          "label-lg": [
+            "Work Sans"
+          ],
+          "label-md": [
+            "Work Sans"
+          ],
+          "body-sm": [
+            "Work Sans"
+          ]
+        },
+        "fontSize": {
+          "headline-md": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-lg-mobile": [
+            "26px",
+            {
+              "lineHeight": "34px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-caps": [
+            "11px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.08em",
+              "fontWeight": "700"
+            }
+          ],
+          "reading-lead": [
+            "22px",
+            {
+              "lineHeight": "34px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-sm": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ],
+          "body-lg": [
+            "18px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "400"
+            }
+          ],
+          "display-hero": [
+            "48px",
+            {
+              "lineHeight": "56px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "body-md": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "display-hero-mobile": [
+            "32px",
+            {
+              "lineHeight": "40px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-lg": [
+            "15px",
+            {
+              "lineHeight": "20px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-md": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "letterSpacing": "0.03em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ]
+        }
+      },
+    },
+  };</script></head><body class="bg-background font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-50"><div class="bg-editorial-charcoal text-canvas-white border-t-[3px] border-secondary"><div class="max-w-7xl mx-auto px-margin h-16 flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><img alt="WordRun Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrAobcuzETlAl0pGKgyH_l86rq5hfNsQ_nsLPYn76aTrHDUaKxUT1-RqKTWuOdMzQOsFaj4JYa0q_VzN0OvIAHztrKPJ7-yJT20fZbM0hW7w9ZwBxB_3gTz4mGBwkqaluK_v-rUFzP119TtTNbt_h_fUVio9h4SmzmDJVWzxDYVLCGYKklMRv1mt3jfvjHTUrgrnhmt29CF9iRcWeE-gMJZGmfXXrwQbYep9wUqGYw"/><div class="h-6 w-[1px] bg-outline"></div><span class="font-label-caps text-label-caps uppercase tracking-wider text-canvas-white bg-secondary px-space-sm py-space-xs">DİM 11-ci Sinif</span></div><div class="flex items-center gap-space-lg"><div class="hidden md:flex items-center gap-space-sm"><div class="flex items-center gap-space-xs bg-badge-streak text-editorial-charcoal px-space-sm py-space-xs font-label-md text-label-md"><span class="material-symbols-outlined text-[18px]">local_fire_department</span><span class="font-bold">14 GÜN</span></div><div class="flex items-center gap-space-xs bg-inverse-surface text-canvas-white px-space-sm py-space-xs font-label-md text-label-md"><span class="material-symbols-outlined text-[18px] text-badge-streak">star</span><span>2,450 XP</span></div></div><div class="inline-flex items-center border border-canvas-white p-[2px]"><button class="px-space-sm py-[2px] bg-canvas-white text-editorial-charcoal font-label-caps text-label-caps" type="button">AZ</button><button class="px-space-sm py-[2px] text-canvas-white hover:bg-inverse-surface font-label-caps text-label-caps transition-colors" type="button">RU</button></div><button aria-label="Bildirişlər" class="relative text-canvas-white p-space-xs hover:bg-inverse-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 bg-secondary rounded-full"></span></button><div class="flex items-center gap-space-sm pl-space-sm"><div class="hidden lg:flex flex-col text-right"><span class="font-label-md text-label-md text-canvas-white leading-tight">Ayan Cəfərli</span><span class="font-label-caps text-label-caps text-outline-variant leading-tight">11-ci Sinif Şagirdi</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></div><div class="bg-canvas-white border-b-2 border-editorial-charcoal shadow-sm"><div class="max-w-7xl mx-auto px-margin h-14 flex items-center"><nav class="flex items-center gap-space-xs overflow-x-auto py-space-xs" data-active-classes="bg-editorial-charcoal text-canvas-white font-bold"><a class="px-space-md py-space-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors" data-path="dashboard" href="#">Ana Səhifə / Dashboard</a><a class="px-space-md py-space-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors" data-path="units" href="#">Bölmələr (Units)</a><a aria-current="page" class="px-space-md py-space-sm whitespace-nowrap transition-colors bg-editorial-charcoal text-canvas-white font-bold" data-path="vocabulary-flashcards" href="#">Lüğət (Vocabulary &amp; Flashcards)</a><a class="px-space-md py-space-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors" data-path="runner-game" href="#">WordRun Runner Oyunu (Game)</a><a class="px-space-md py-space-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors" data-path="reading-comprehension" href="#">Oxu (Reading Comprehension)</a><a class="px-space-md py-space-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors" data-path="essay-ai-evaluation" href="#">İnşa &amp; AI Qiymətləndirmə (Essay &amp; AI)</a><a class="px-space-md py-space-sm font-label-md text-label-md text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors" data-path="admin-teacher-panel" href="#">Admin / Müəllim Paneli</a></nav></div></div></header><main class="w-full pt-[120px] bg-background min-h-screen"><div class="flex flex-col w-full">
+<div class="w-full bg-surface-container-low py-space-sm px-margin">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-label-caps text-label-caps bg-editorial-charcoal text-canvas-white px-space-sm py-[2px]">UNIT 03</span>
+<span class="font-headline-sm text-headline-sm text-editorial-charcoal">Environment &amp; Climate Action</span>
+<span class="font-label-caps text-label-caps bg-primary text-canvas-white px-space-xs py-[1px]">CEFR B1–B2</span>
+<span class="font-label-caps text-label-caps bg-badge-streak text-editorial-charcoal px-space-xs py-[1px] font-bold">DİM BURAXILIŞ 2025</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center bg-canvas-white p-1 shadow-sm">
+<button class="px-space-md py-1 font-label-md text-label-md bg-editorial-charcoal text-canvas-white transition-all" id="mode-structured" type="button">
+            Strukturlaşdırılmış (5-10 Söz)
+          </button>
+<button class="px-space-md py-1 font-label-md text-label-md text-on-surface-variant hover:text-editorial-charcoal transition-all" id="mode-free" type="button">
+            Sərbəst Öyrənmə
+          </button>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full bg-canvas-white px-margin py-space-sm shadow-sm">
+<div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs overflow-x-auto py-1">
+<span class="font-label-caps text-label-caps text-on-surface-variant mr-space-xs uppercase tracking-wider">Nitq hissəsi:</span>
+<button class="pos-filter px-space-md py-1 font-label-md text-label-md bg-editorial-charcoal text-canvas-white" type="button">Hamısı (All 45)</button>
+<button class="pos-filter px-space-md py-1 font-label-md text-label-md bg-surface-container text-on-surface hover:bg-surface-variant transition-colors" type="button">İsim (Noun 18)</button>
+<button class="pos-filter px-space-md py-1 font-label-md text-label-md bg-surface-container text-on-surface hover:bg-surface-variant transition-colors" type="button">Feil (Verb 12)</button>
+<button class="pos-filter px-space-md py-1 font-label-md text-label-md bg-surface-container text-on-surface hover:bg-surface-variant transition-colors" type="button">Sifət (Adj 15)</button>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px] text-badge-streak" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span>Öyrənilənlər: <strong class="text-editorial-charcoal font-bold">14 / 45</strong></span>
+</div>
+<div class="w-28 bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 31%;"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full max-w-7xl mx-auto px-margin py-space-lg flex flex-col gap-space-xl">
+<div class="w-full max-w-4xl mx-auto">
+<div class="bg-canvas-white shadow-xl relative transition-all duration-300" id="flashcard-container">
+<div class="w-full h-1.5 bg-secondary"></div>
+<div class="p-space-lg md:p-space-xl flex flex-col gap-space-lg">
+<div class="flex items-center justify-between gap-space-md flex-wrap pb-space-sm bg-surface-container-low px-space-md py-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-caps text-label-caps bg-editorial-charcoal text-canvas-white px-space-sm py-space-xs font-bold">SÖZ 08 / 45</span>
+<span class="font-label-caps text-label-caps bg-badge-streak text-editorial-charcoal px-space-sm py-space-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">stars</span>
+                DİM TEZ-TEZ DÜŞƏN
+              </span>
+<span class="font-label-caps text-label-caps bg-surface-variant text-on-surface-variant px-space-sm py-space-xs font-medium">B2 / INTERMEDIATE</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="p-space-xs text-on-surface-variant hover:text-badge-streak transition-colors" id="btn-favorite" title="Ulduzlu siyahıya əlavə et" type="button">
+<span class="material-symbols-outlined text-[24px]">grade</span>
+</button>
+<button class="p-space-xs text-on-surface-variant hover:text-editorial-charcoal transition-colors" title="Məlumatı paylaş" type="button">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between flex-wrap gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-caps text-label-caps bg-primary text-canvas-white px-space-sm py-space-xs uppercase tracking-wider">Sifət • Adjective</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Syllables: vul-ner-a-ble</span>
+</div>
+<span class="font-label-caps text-label-caps text-secondary font-bold uppercase tracking-wider">İmtahan Fokus Kodu: DİM-V312</span>
+</div>
+<h1 class="font-display-hero text-display-hero text-editorial-charcoal tracking-tight font-bold selection:bg-badge-streak">
+              Vulnerable
+            </h1>
+<div class="flex items-center gap-space-md flex-wrap pt-space-xs">
+<span class="font-headline-md text-headline-sm text-on-surface-variant italic font-reading-lead tracking-wide">
+                /ˈvʌl.nər.ə.bəl/
+              </span>
+<div class="flex items-center gap-space-xs">
+<button class="flex items-center gap-1 px-space-sm py-1 bg-surface-container hover:bg-surface-variant text-editorial-charcoal text-label-md font-label-md transition-all active:translate-y-0.5" onclick="playAudio('uk')" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">volume_up</span>
+<span class="font-bold">UK</span>
+</button>
+<button class="flex items-center gap-1 px-space-sm py-1 bg-surface-container hover:bg-surface-variant text-editorial-charcoal text-label-md font-label-md transition-all active:translate-y-0.5" onclick="playAudio('us')" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">volume_up</span>
+<span class="font-bold">US</span>
+</button>
+</div>
+<div class="hidden sm:inline-flex items-center text-label-caps font-label-caps text-on-surface-variant bg-reading-tint px-space-xs py-1">
+                Tezlik Dərəcəsi: Yüksək (High Frequency)
+              </div>
+</div>
+</div>
+<div class="w-full flex justify-center py-space-xs">
+<button class="w-full sm:w-auto px-space-xl py-space-sm bg-editorial-charcoal hover:bg-inverse-surface text-canvas-white font-label-lg text-label-lg flex items-center justify-center gap-space-sm shadow-md transition-all transform hover:-translate-y-0.5" id="toggle-translation-btn" type="button">
+<span class="material-symbols-outlined text-[20px] text-badge-streak">visibility</span>
+<span id="btn-toggle-label">Tərcüməni və Geniş İzahı Göstər</span>
+<span class="font-label-caps text-label-caps bg-surface-variant text-editorial-charcoal px-space-xs py-[2px] ml-1">BOŞLUQ / SPACE</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-lg transition-all duration-300" id="translation-disclosure">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md bg-reading-tint p-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 bg-primary"></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase font-bold">Azərbaycan Dili (DİM İzahı)</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-editorial-charcoal font-semibold">
+                  Həssas, zəif, müdafiəsiz; zədələnməyə və ya təhlükəyə açıq
+                </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Xüsusilə fiziki, emosional və ya ekoloji zərərə tez məruz qala bilən canlılar və ya sistemlər üçün işlənir.
+                </p>
+</div>
+<div class="flex flex-col gap-space-xs bg-canvas-white p-space-sm shadow-sm">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 bg-secondary"></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase font-bold">Русский Язык</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-editorial-charcoal font-semibold">
+                  Уязвимый, ранимый, незащищённый
+                </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Подверженный опасности, нападению или климатическому вреду.
+                </p>
+</div>
+</div>
+<div class="flex flex-col gap-space-sm bg-surface-container-low p-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase font-bold text-on-surface-variant tracking-wider">
+                  Nümunə Cümlə • Context in Academic English
+                </span>
+<span class="font-label-caps text-label-caps bg-canvas-white text-editorial-charcoal px-space-xs py-0.5 shadow-sm">
+                  DİM Mətn Standartı
+                </span>
+</div>
+<blockquote class="font-reading-lead text-reading-lead text-editorial-charcoal font-normal leading-relaxed italic pl-space-sm py-1 bg-canvas-white">
+                “Coastal ecosystems and low-lying agricultural plains are particularly <span class="bg-badge-streak/30 font-semibold px-1">vulnerable</span> to sudden climate fluctuations and sea-level rise.”
+              </blockquote>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between text-body-sm font-body-sm text-on-surface-variant pt-space-xs gap-1">
+<span><strong>AZ:</strong> Sahil ekosistemləri qəfil iqlim dəyişikliklərinə və dəniz səviyyəsinin qalxmasına qarşı xüsusilə həssasdır.</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="p-space-md bg-canvas-white shadow-sm flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-primary uppercase font-bold tracking-wider">Word Family (Kök &amp; Qohum Sözlər)</span>
+<ul class="font-body-sm text-body-sm text-editorial-charcoal space-y-1">
+<li><strong class="font-label-md">Noun:</strong> Vulnerability (Həssaslıq, zəiflik)</li>
+<li><strong class="font-label-md">Adverb:</strong> Vulnerably (Müdafiəsizcəsinə)</li>
+<li><strong class="font-label-md">Opposite:</strong> Invulnerability</li>
+</ul>
+</div>
+<div class="p-space-md bg-canvas-white shadow-sm flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-secondary uppercase font-bold tracking-wider">DİM Collocations (Sabit Söz Birləşmələri)</span>
+<ul class="font-body-sm text-body-sm text-editorial-charcoal space-y-1">
+<li>• <span class="font-semibold">highly vulnerable</span> (çox həssas)</li>
+<li>• <span class="font-semibold">vulnerable to damage</span> (... qarşı həssas)</li>
+<li>• <span class="font-semibold">vulnerable species</span> (nəsli kəsilmək təhlükəsində olan növ)</li>
+</ul>
+</div>
+<div class="p-space-md bg-canvas-white shadow-sm flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-editorial-charcoal uppercase font-bold tracking-wider">Sinonimlər &amp; Antonimlər</span>
+<div class="font-body-sm text-body-sm space-y-1">
+<div>
+<span class="font-label-caps text-label-caps bg-primary-fixed text-on-primary-fixed px-1 font-bold">SYN</span>
+<span class="text-editorial-charcoal ml-1">susceptible, exposed, defenseless</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps bg-secondary-fixed text-on-secondary-fixed px-1 font-bold">ANT</span>
+<span class="text-editorial-charcoal ml-1">resilient, immune, protected</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-space-md flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-space-sm bg-surface-container p-space-sm">
+<div class="flex items-center gap-space-xs justify-between sm:justify-start">
+<button class="px-space-md py-space-sm bg-canvas-white hover:bg-surface-container-high text-editorial-charcoal font-label-md text-label-md flex items-center gap-1 shadow-sm transition-all active:translate-y-0.5" id="btn-prev" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Əvvəlki</span>
+</button>
+<button class="px-space-md py-space-sm bg-canvas-white hover:bg-surface-container-high text-editorial-charcoal font-label-md text-label-md flex items-center gap-1 shadow-sm transition-all active:translate-y-0.5" onclick="playAudio('uk')" type="button">
+<span class="material-symbols-outlined text-[18px]">volume_up</span>
+<span class="hidden md:inline">Audio Dinlə</span>
+</button>
+</div>
+<div class="flex items-center gap-space-xs justify-between sm:justify-end">
+<button class="px-space-md py-space-sm bg-secondary hover:bg-secondary-container text-canvas-white font-label-md text-label-md flex items-center gap-1 shadow-sm transition-all active:translate-y-0.5" id="btn-repeat" type="button">
+<span class="material-symbols-outlined text-[18px]">sync_problem</span>
+<span>Təkrar Lazımdır</span>
+</button>
+<button class="px-space-md py-space-sm bg-primary hover:bg-primary-container text-canvas-white font-label-md text-label-md flex items-center gap-1 shadow-sm transition-all active:translate-y-0.5" id="btn-learned" type="button">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Öyrənildi</span>
+</button>
+<button class="px-space-md py-space-sm bg-editorial-charcoal hover:bg-inverse-surface text-canvas-white font-label-md text-label-md flex items-center gap-1 shadow-sm transition-all active:translate-y-0.5" id="btn-next" type="button">
+<span>Növbəti</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full bg-canvas-white p-space-lg shadow-sm">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md pb-space-md">
+<div>
+<span class="font-label-caps text-label-caps text-secondary uppercase font-bold tracking-wider">Unit 3 Leksika Reyestri</span>
+<h2 class="font-headline-md text-headline-md text-editorial-charcoal">Bölmə Üzrə Bütün Lüğət Siyahısı</h2>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-space-sm w-full lg:w-auto">
+<div class="relative w-full sm:w-72">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full pl-10 pr-space-md py-2 bg-surface-container text-editorial-charcoal font-body-sm text-body-sm outline-none focus:bg-canvas-white transition-all" id="word-search" placeholder="Söz və ya tərcümə axtar..." type="text"/>
+</div>
+<div class="flex items-center gap-1 w-full sm:w-auto justify-end">
+<button class="px-space-md py-2 font-label-md text-label-md bg-surface-container text-editorial-charcoal hover:bg-surface-variant flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+<span>DİM Süzgəci</span>
+</button>
+<button class="px-space-md py-2 font-label-md text-label-md bg-surface-container text-editorial-charcoal hover:bg-surface-variant flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+<span>PDF Çıxarış</span>
+</button>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-md text-body-md border-collapse">
+<thead>
+<tr class="bg-surface-container-high text-editorial-charcoal font-label-caps text-label-caps uppercase tracking-wider">
+<th class="py-space-sm px-space-md">№</th>
+<th class="py-space-sm px-space-md">İngilis Dili</th>
+<th class="py-space-sm px-space-md">Nitq Hissəsi</th>
+<th class="py-space-sm px-space-md">IPA Tələffüz</th>
+<th class="py-space-sm px-space-md">Azərbaycan Tərcüməsi</th>
+<th class="py-space-sm px-space-md">DİM İmtahan Çəkisi</th>
+<th class="py-space-sm px-space-md text-center">Status</th>
+<th class="py-space-sm px-space-md text-right">Fəaliyyət</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container" id="word-table-body">
+<tr class="bg-reading-tint font-medium">
+<td class="py-space-sm px-space-md font-bold text-primary">08</td>
+<td class="py-space-sm px-space-md font-headline-sm text-headline-sm text-editorial-charcoal font-bold flex items-center gap-space-xs">
+<span>Vulnerable</span>
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+</td>
+<td class="py-space-sm px-space-md"><span class="font-label-caps text-label-caps bg-canvas-white text-editorial-charcoal px-space-xs py-0.5 shadow-sm">Adjective</span></td>
+<td class="py-space-sm px-space-md text-on-surface-variant font-mono text-body-sm">/ˈvʌl.nər.ə.bəl/</td>
+<td class="py-space-sm px-space-md text-editorial-charcoal">Həssas, zəif, müdafiəsiz</td>
+<td class="py-space-sm px-space-md"><span class="font-label-caps text-label-caps bg-badge-streak text-editorial-charcoal px-space-xs py-0.5 font-bold">Çox Yüksək (DİM 2024, 2022)</span></td>
+<td class="py-space-sm px-space-md text-center">
+<span class="inline-flex items-center gap-1 text-primary font-label-caps text-label-caps bg-canvas-white px-2 py-1 shadow-sm font-bold">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                  Öyrənildi
+                </span>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="text-primary hover:text-editorial-charcoal font-label-md text-label-md underline underline-offset-4" type="button">Təkrar Bax</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-space-sm px-space-md text-on-surface-variant">01</td>
+<td class="py-space-sm px-space-md font-headline-sm text-headline-sm text-editorial-charcoal">Biodiversity</td>
+<td class="py-space-sm px-space-md"><span class="font-label-caps text-label-caps bg-surface-container text-on-surface-variant px-space-xs py-0.5">Noun</span></td>
+<td class="py-space-sm px-space-md text-on-surface-variant font-mono text-body-sm">/ˌbaɪ.əʊ.daɪˈvɜː.sə.ti/</td>
+<td class="py-space-sm px-space-md text-editorial-charcoal">Bioloji müxtəliflik</td>
+<td class="py-space-sm px-space-md"><span class="font-label-caps text-label-caps bg-surface-container text-on-surface-variant px-space-xs py-0.5">Orta Səviyyə</span></td>
+<td class="py-space-sm px-space-md text-center">
+<span class="inline-flex items-center gap-1 text-on-surface-variant font-label-caps text-label-caps bg-surface-container px-2 py-1">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+                  Gözləmədə
+                </span>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="text-editorial-charcoal hover:text-primary font-label-md text-label-md" type="button">Karta Keç</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-space-sm px-space-md text-on-surface-variant">02</td>
+<td class="py-space-sm px-space-md font-headline-sm text-headline-sm text-editorial-charcoal">Contaminate</td>
+<td class="py-space-sm px-space-md"><span class="font-label-caps text-label-caps bg-surface-container text-on-surface-variant px-space-xs py-0.5">Verb</span></td>
+<td class="py-space-sm px-space-md text-on-surface-variant font-mono text-body-sm">/kənˈtæm.ɪ.neɪt/</td>
+<td class="py-space-sm px-space-md text-editorial-charcoal">Çirkləndirmək, zəhərləmək</td>
+<td class="py-space-sm px-space-md"><span class="font-label-caps text-label-caps bg-badge-streak text-editorial-charcoal px-space-xs py-0.5 font-bold">Yüksək (Model Test)</span></td>
+<td class="py-space-sm px-space-md text-center">
+<span class="inline-flex items-center gap-1 text-secondary font-label-caps text-label-caps bg-surface-container px-2 py-1 font-bold">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                  Təkrar Lazım
+                </span>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="text-editorial-charcoal hover:text-primary font-label-md text-label-md" type="button">Karta Keç</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-space-sm px-space-md text-on-surface-variant">03</td>
+<td class="py-space-sm px-space-md font-headline-sm text-headline-sm text-editorial-charcoal">Sustainable</td>
+<td class="py-space-sm px-space-md"><span class="font-label-caps text-label-caps bg-surface-container text-on-surface-variant px-space-xs py-0.5">Adjective</span></td>
+<td class="py-space-sm px-space-md text-on-surface-variant font-mono text-body-sm">/səˈsteɪ.nə.bəl/</td>
+<td class="py-space-sm px-space-md text-editorial-charcoal">Davamlı, dayanıqlı</td>
+<td class="py-space-sm px-space-md"><span class="font-label-caps text-label-caps bg-badge-streak text-editorial-charcoal px-space-xs py-0.5 font-bold">Yüksək (DİM 2023)</span></td>
+<td class="py-space-sm px-space-md text-center">
+<span class="inline-flex items-center gap-1 text-primary font-label-caps text-label-caps bg-canvas-white px-2 py-1 shadow-sm font-bold">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                  Öyrənildi
+                </span>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="text-editorial-charcoal hover:text-primary font-label-md text-label-md" type="button">Karta Keç</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-space-sm px-space-md text-on-surface-variant">04</td>
+<td class="py-space-sm px-space-md font-headline-sm text-headline-sm text-editorial-charcoal">Depletion</td>
+<td class="py-space-sm px-space-md"><span class="font-label-caps text-label-caps bg-surface-container text-on-surface-variant px-space-xs py-0.5">Noun</span></td>
+<td class="py-space-sm px-space-md text-on-surface-variant font-mono text-body-sm">/dɪˈpliː.ʃən/</td>
+<td class="py-space-sm px-space-md text-editorial-charcoal">Tükənmə, azalma</td>
+<td class="py-space-sm px-space-md"><span class="font-label-caps text-label-caps bg-surface-container text-on-surface-variant px-space-xs py-0.5">Orta Səviyyə</span></td>
+<td class="py-space-sm px-space-md text-center">
+<span class="inline-flex items-center gap-1 text-on-surface-variant font-label-caps text-label-caps bg-surface-container px-2 py-1">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+                  Gözləmədə
+                </span>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="text-editorial-charcoal hover:text-primary font-label-md text-label-md" type="button">Karta Keç</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function initFlashcardScreen() {
+    const disclosure = document.getElementById('translation-disclosure');
+    const toggleBtn = document.getElementById('toggle-translation-btn');
+    const toggleLabel = document.getElementById('btn-toggle-label');
+    const favBtn = document.getElementById('btn-favorite');
+    let isRevealed = true;
+    let isFavorited = false;
+
+    function updateDisclosureUI() {
+      if (isRevealed) {
+        disclosure.classList.remove('hidden');
+        toggleLabel.textContent = 'İzahı Gizlət / Hide Details';
+      } else {
+        disclosure.classList.add('hidden');
+        toggleLabel.textContent = 'Tərcüməni və Geniş İzahı Göstər';
+      }
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        isRevealed = !isRevealed;
+        updateDisclosureUI();
+      });
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && e.target === document.body) {
+        e.preventDefault();
+        isRevealed = !isRevealed;
+        updateDisclosureUI();
+      }
+    });
+
+    if (favBtn) {
+      favBtn.addEventListener('click', () => {
+        isFavorited = !isFavorited;
+        const icon = favBtn.querySelector('span');
+        if (isFavorited) {
+          icon.style.fontVariationSettings = "'FILL' 1";
+          icon.classList.add('text-badge-streak');
+        } else {
+          icon.style.fontVariationSettings = "'FILL' 0";
+          icon.classList.remove('text-badge-streak');
+        }
+      });
+    }
+
+    const modeStructured = document.getElementById('mode-structured');
+    const modeFree = document.getElementById('mode-free');
+    if (modeStructured && modeFree) {
+      modeStructured.addEventListener('click', () => {
+        modeStructured.classList.add('bg-editorial-charcoal', 'text-canvas-white');
+        modeStructured.classList.remove('text-on-surface-variant');
+        modeFree.classList.remove('bg-editorial-charcoal', 'text-canvas-white');
+        modeFree.classList.add('text-on-surface-variant');
+      });
+      modeFree.addEventListener('click', () => {
+        modeFree.classList.add('bg-editorial-charcoal', 'text-canvas-white');
+        modeFree.classList.remove('text-on-surface-variant');
+        modeStructured.classList.remove('bg-editorial-charcoal', 'text-canvas-white');
+        modeStructured.classList.add('text-on-surface-variant');
+      });
+    }
+
+    const posFilters = document.querySelectorAll('.pos-filter');
+    posFilters.forEach(button => {
+      button.addEventListener('click', () => {
+        posFilters.forEach(b => {
+          b.classList.remove('bg-editorial-charcoal', 'text-canvas-white');
+          b.classList.add('bg-surface-container', 'text-on-surface');
+        });
+        button.classList.add('bg-editorial-charcoal', 'text-canvas-white');
+        button.classList.remove('bg-surface-container', 'text-on-surface');
+      });
+    });
+
+    const searchInput = document.getElementById('word-search');
+    const tableBody = document.getElementById('word-table-body');
+    if (searchInput && tableBody) {
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        const rows = tableBody.querySelectorAll('tr');
+        rows.forEach(row => {
+          const text = row.textContent.toLowerCase();
+          row.style.display = text.includes(query) ? '' : 'none';
+        });
+      });
+    }
+  })();
+
+  function playAudio(accent) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance('Vulnerable');
+      utterance.lang = accent === 'uk' ? 'en-GB' : 'en-US';
+      utterance.rate = 0.9;
+      window.speechSynthesis.speak(utterance);
+    }
+  }
+</script></main><footer class="w-full bg-editorial-charcoal text-canvas-white border-t-4 border-secondary"><div class="max-w-7xl mx-auto px-margin py-space-xl"><div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start pb-space-lg border-b border-inverse-surface"><div class="md:col-span-5 flex flex-col gap-space-sm"><div class="flex items-center gap-space-sm"><span class="font-display-hero text-headline-sm uppercase tracking-tight text-canvas-white">WordRun DİM</span><span class="font-label-caps text-label-caps bg-canvas-white text-editorial-charcoal px-space-xs py-[2px]">Abituriyent 2025</span></div><p class="font-body-sm text-body-sm text-outline-variant max-w-md">Dövlət İmtahan Mərkəzi (DİM) 11-ci sinif buraxılış və qəbul imtahanları standartlarına uyğunlaşdırılmış interaktiv İngilis dili hazırlıq və leksika platforması.</p><div class="pt-space-xs"><span class="font-label-caps text-label-caps text-badge-streak uppercase tracking-wider">DİM Qrammatika &amp; Leksika Proqramı ilə 100% Tam Uyğunluq</span></div></div><div class="md:col-span-4 flex flex-col gap-space-xs"><span class="font-label-caps text-label-caps text-outline-variant uppercase tracking-wider mb-space-xs">Müəllif &amp; Əlaqə Məlumatı</span><span class="font-headline-sm text-headline-sm text-canvas-white">Ayan Jafarli</span><span class="font-body-sm text-body-sm text-outline-variant">Platformanın Yaradıcısı &amp; Tədris Kuratoru</span><a class="inline-flex items-center gap-space-xs font-label-lg text-label-lg text-canvas-white hover:text-badge-streak transition-colors pt-space-xs" href="tel:+994503185810"><span class="material-symbols-outlined text-[18px]">call</span><span>+994 50 318 58 10</span></a></div><div class="md:col-span-3 flex flex-col gap-space-xs"><span class="font-label-caps text-label-caps text-outline-variant uppercase tracking-wider mb-space-xs">Sürətli Keçidlər</span><div class="flex flex-col gap-space-xs font-label-md text-label-md"><a class="text-outline-variant hover:text-canvas-white transition-colors" data-path="vocabulary-flashcards" href="#">Lüğət &amp; DİM Kartları</a><a class="text-outline-variant hover:text-canvas-white transition-colors" data-path="reading-comprehension" href="#">Oxu Mətnləri (Reading)</a><a class="text-outline-variant hover:text-canvas-white transition-colors" data-path="essay-ai-evaluation" href="#">Sınaq İnşaları &amp; Rubriklər</a><a class="text-outline-variant hover:text-canvas-white transition-colors" data-path="admin-teacher-panel" href="#">Müəllim Monitorinqi</a></div></div></div><div class="pt-space-md flex flex-col md:flex-row items-center justify-between gap-space-md text-outline-variant font-label-caps text-label-caps"><span>Created by Ayan Jafarli | WordRun Educational Technologies © 2025. Bütün hüquqlar qorunur.</span><div class="flex items-center gap-space-md"><span>DİM Standartı: 11-ci Sinif İngilis Dili</span><span>|</span><span>Dil seçimi: AZ / RU</span></div></div></div></footer></body></html>
